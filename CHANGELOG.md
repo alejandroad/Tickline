@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to Tickline. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0, a
+minor version may change the public API or the scene format.
+
+## [Unreleased]
+
+### Added
+
+- `Chart`: a builder for marks on a shared x and y scale, with `sparkline` and
+  `calendar` presets.
+- Marks: `Line` (straight or `step`), `Dot` with six `Symbol` shapes, `Bar`
+  and `Rule`.
+- Scales: `linear`, `log`, `time` (local calendar time, Monday weeks) and
+  `band`, each with a label, `reverse`, a fixed `domain` and a `format`.
+- Nice ticks by Talbot, Lin and Hanrahan's extension of Wilkinson's algorithm,
+  and calendar-aware time ticks.
+- `Scene`: integer shapes with CSS classes, a hit index with `nearest` and
+  `label`, a summary, and a count of skipped points.
+- `Scene::to_svg` and `Chart::to_svg`, behind the default `svg` feature.
+- `TextMetrics`, to measure labels with a real font.
+- `Time`, a local time that carries its UTC offset.

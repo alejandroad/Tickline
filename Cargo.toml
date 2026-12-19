@@ -1,0 +1,26 @@
+[package]
+name = "tickline"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Small, accessible charts with no dependencies: data in, a drawn scene and SVG out."
+license = "MIT"
+readme = "README.md"
+keywords = ["chart", "plot", "svg", "visualization", "accessibility"]
+categories = ["visualization", "graphics"]
+include = ["src/**/*.rs", "examples/**/*.rs", "tests/**/*", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = ["svg"]
+## Write a scene as an SVG document with `Scene::to_svg` and `Chart::to_svg`.
+svg = []
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+[package.metadata.docs.rs]
+all-features = true

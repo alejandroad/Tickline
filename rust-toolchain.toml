@@ -1,0 +1,7 @@
+# Pinned so every machine and CI runner builds with the same compiler.
+# Bump deliberately in its own commit. The minimum supported Rust version is
+# `rust-version` in Cargo.toml; CI tests it separately.
+[toolchain]
+channel = "1.100.0"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

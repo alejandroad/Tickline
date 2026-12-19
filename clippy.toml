@@ -1,0 +1,16 @@
+# Tests may unwrap, panic and print.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-print-in-tests = true
+
+# A scene is deterministic: the same chart gives the same bytes on every
+# machine. So no clock, and no maps that iterate in random order.
+disallowed-methods = [
+  { path = "std::time::SystemTime::now", reason = "a scene must not depend on the clock" },
+  { path = "std::time::Instant::now", reason = "a scene must not depend on the clock" },
+]
+disallowed-types = [
+  { path = "std::collections::HashMap", reason = "random iteration order breaks determinism; use BTreeMap" },
+  { path = "std::collections::HashSet", reason = "random iteration order breaks determinism; use BTreeSet" },
+]

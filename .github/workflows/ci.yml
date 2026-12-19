@@ -1,0 +1,65 @@
+# Tickline CI.
+#
+# Third-party actions are pinned to a full commit SHA (tag in a comment), so a
+# moved tag can't change what runs here. The toolchain comes from
+# rust-toolchain.toml; the msrv job checks `rust-version` from Cargo.toml.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  check:
+    name: Format, lint, test and docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: rustfmt
+        run: cargo fmt --check
+      - name: clippy
+        run: cargo clippy --all-targets --all-features --locked -- -D warnings
+      - name: clippy without the svg feature
+        run: cargo clippy --lib --no-default-features --locked -- -D warnings
+      - name: test
+        run: cargo test --all-features --locked
+      - name: test without the svg feature
+        run: cargo test --lib --no-default-features --locked
+      - name: docs
+        run: cargo doc --no-deps --all-features --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - name: package
+        run: cargo package --locked
+
+  msrv:
+    name: Minimum supported Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the minimum supported toolchain
+        run: rustup toolchain install 1.85.0 --profile minimal
+      - name: test
+        run: cargo +1.85.0 test --all-features --locked
