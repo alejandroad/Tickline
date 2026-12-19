@@ -8,7 +8,18 @@ license = "MIT"
 readme = "README.md"
 keywords = ["chart", "plot", "svg", "visualization", "accessibility"]
 categories = ["visualization", "graphics"]
-include = ["src/**/*.rs", "examples/**/*.rs", "tests/**/*", "benches/**/*.rs", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+# Anchored with `/`: a bare name would also match `dom/README.md` and the
+# like at any depth.
+include = [
+    "/src/**/*.rs",
+    "/examples/**/*.rs",
+    "/tests/**/*",
+    "/benches/**/*.rs",
+    "/Cargo.toml",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+]
 
 [features]
 default = ["svg", "json"]
