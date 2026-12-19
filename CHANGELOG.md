@@ -26,3 +26,5 @@ minor version may change the public API or the scene format.
 - `Time`, a local time that carries its UTC offset.
 - `@tickline/dom`, on npm: draws a scene from `to_json` in the browser, with a
   crosshair, keyboard focus from point to point, a table view and pick events.
+
+[Unreleased]: https://github.com/alejandroad/Tickline/commits/main

@@ -6,7 +6,7 @@ Tickline turns data into a **scene**: positioned shapes, the points a pointer
 or keyboard can land on, and the words a screen reader needs. It computes
 everything and draws nothing, so every host gets the same chart from the same
 numbers. Write it as SVG, or as JSON for a renderer elsewhere, such as
-`@tickline/dom` in a browser.
+[`@tickline/dom`](https://github.com/alejandroad/Tickline/tree/main/dom) in a browser.
 
 ```rust
 use tickline::{Chart, Line};
@@ -113,7 +113,7 @@ CSS, and any CSS rule overrides them. It has no `<style>` element and no
 
 ## In a browser
 
-`@tickline/dom`, in this repository's `dom` folder, draws a scene from
+[`@tickline/dom`](https://github.com/alejandroad/Tickline/tree/main/dom) draws a scene from
 `to_json()` in the browser, with a crosshair, keyboard focus from point to
 point, and "Show as table". It has no dependencies and weighs about 4.5 KB
 gzipped.

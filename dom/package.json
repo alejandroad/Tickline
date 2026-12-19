@@ -9,6 +9,13 @@
     "tickline"
   ],
   "license": "MIT",
+  "homepage": "https://github.com/alejandroad/Tickline/tree/main/dom#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alejandroad/Tickline.git",
+    "directory": "dom"
+  },
+  "bugs": "https://github.com/alejandroad/Tickline/issues",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -24,6 +31,9 @@
     "dist",
     "tickline.css"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc",
     "check": "tsc --noEmit",

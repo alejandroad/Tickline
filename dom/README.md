@@ -1,6 +1,6 @@
 # @tickline/dom
 
-Draws a [Tickline](https://crates.io/crates/tickline) chart in the browser:
+Draws a [Tickline](https://github.com/alejandroad/Tickline) chart in the browser:
 the chart as SVG, a crosshair that snaps to the nearest point, keyboard focus
 that moves from point to point, and a table of every point. No dependencies,
 about 4.5 KB gzipped.
