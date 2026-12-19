@@ -20,5 +20,7 @@ minor version may change the public API or the scene format.
 - `Scene`: integer shapes with CSS classes, a hit index with `nearest` and
   `label`, a summary, and a count of skipped points.
 - `Scene::to_svg` and `Chart::to_svg`, behind the default `svg` feature.
+- `Scene::to_json` and `Chart::to_json`, behind the default `json` feature:
+  the scene for a renderer in another process or language.
 - `TextMetrics`, to measure labels with a real font.
 - `Time`, a local time that carries its UTC offset.

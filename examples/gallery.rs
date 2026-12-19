@@ -1,5 +1,5 @@
-//! Draws one of each chart Tickline was made for, as SVG files, with an
-//! `index.html` that shows them all.
+//! Draws one of each chart Tickline was made for, as SVG and JSON files, with
+//! an `index.html` that shows them all.
 //!
 //! ```text
 //! cargo run --example gallery [output directory]
@@ -29,6 +29,7 @@ fn main() -> io::Result<()> {
     for (name, chart) in charts {
         let scene = chart.scene();
         fs::write(dir.join(format!("{name}.svg")), scene.to_svg())?;
+        fs::write(dir.join(format!("{name}.json")), scene.to_json())?;
         let _ = writeln!(
             index,
             "<h2>{name}</h2><img src={name}.svg><p>{}</p>",

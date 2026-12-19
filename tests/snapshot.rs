@@ -23,9 +23,11 @@ fn check(name: &str, actual: &str) {
     );
 }
 
+/// The SVG and JSON of one small chart. `@tickline/dom`'s tests read the
+/// JSON too, so a change to the scene format shows up on both sides.
 #[test]
 fn a_small_line_with_a_record() {
-    let svg = Chart::new()
+    let scene = Chart::new()
         .size(240, 120)
         .title("Squat")
         .mark(Line::new([(1, 100.0), (2, 105.0), (3, 102.5)]).name("Squat"))
@@ -35,6 +37,7 @@ fn a_small_line_with_a_record() {
                 .name("Record")
                 .role("medal-gold"),
         )
-        .to_svg();
-    check("small-line.svg", &svg);
+        .scene();
+    check("small-line.svg", &scene.to_svg());
+    check("small-line.json", &scene.to_json());
 }

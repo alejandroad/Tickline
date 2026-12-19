@@ -5,7 +5,8 @@ Small, accessible charts for Rust, with no dependencies.
 Tickline turns data into a **scene**: positioned shapes, the points a pointer
 or keyboard can land on, and the words a screen reader needs. It computes
 everything and draws nothing, so every host gets the same chart from the same
-numbers. Write it as SVG, or send it as data to whatever draws it.
+numbers. Write it as SVG, or as JSON for a renderer elsewhere, such as
+`@tickline/dom` in a browser.
 
 ```rust
 use tickline::{Chart, Line};
@@ -78,6 +79,7 @@ are not.
 | `summary` | What the chart shows, in a few sentences |
 | `skipped` | How many points could not be drawn, and the summary says why |
 | `to_svg()` | A standalone SVG document |
+| `to_json()` | The scene as JSON, with camelCase keys, for a renderer in another process or language |
 
 A chart never fails on its data. NaN, infinities and values at or below zero on
 a log scale are left out and counted. An empty chart draws its frame and "No
@@ -118,6 +120,7 @@ widths at 12 px. To measure with your own font, implement `TextMetrics` and call
 | Feature | Default | Adds |
 |---------|---------|------|
 | `svg` | yes | `Scene::to_svg` and `Chart::to_svg` |
+| `json` | yes | `Scene::to_json` and `Chart::to_json` |
 
 ## Support
 

@@ -183,4 +183,12 @@ impl Chart {
     pub fn to_svg(&self) -> String {
         self.scene().to_svg()
     }
+
+    /// Lays the chart out and writes it as JSON. Needs the `json` feature,
+    /// which is on by default.
+    #[cfg(feature = "json")]
+    #[must_use]
+    pub fn to_json(&self) -> String {
+        self.scene().to_json()
+    }
 }

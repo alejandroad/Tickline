@@ -3,7 +3,7 @@ name = "tickline"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-description = "Small, accessible charts with no dependencies: data in, a drawn scene and SVG out."
+description = "Small, accessible charts with no dependencies: data in, a drawn scene out, as SVG or JSON."
 license = "MIT"
 readme = "README.md"
 keywords = ["chart", "plot", "svg", "visualization", "accessibility"]
@@ -11,9 +11,16 @@ categories = ["visualization", "graphics"]
 include = ["src/**/*.rs", "examples/**/*.rs", "tests/**/*", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [features]
-default = ["svg"]
+default = ["svg", "json"]
 ## Write a scene as an SVG document with `Scene::to_svg` and `Chart::to_svg`.
 svg = []
+## Write a scene as JSON with `Scene::to_json` and `Chart::to_json`, for a
+## renderer in another process or language, such as `@tickline/dom`.
+json = []
+
+[[example]]
+name = "gallery"
+required-features = ["svg", "json"]
 
 [lints.rust]
 unsafe_code = "forbid"

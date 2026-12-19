@@ -3,8 +3,9 @@
 //! Tickline turns data into a [`Scene`]: a flat list of positioned shapes, the
 //! points a pointer or keyboard can land on, and the words a screen reader
 //! needs. It computes everything and draws nothing: [`Scene::to_svg`] writes
-//! an SVG document, and any other host can draw a scene's five kinds of
-//! [`Shape`].
+//! an SVG document, [`Scene::to_json`] hands the scene to a renderer
+//! elsewhere (such as `@tickline/dom` in a browser), and any other host can
+//! draw a scene's five kinds of [`Shape`].
 //!
 //! ```
 //! use tickline::{Chart, Line};
@@ -59,11 +60,14 @@
 //! | Feature | Default | What it adds |
 //! |---------|---------|--------------|
 //! | `svg`   | yes     | [`Scene::to_svg`] and [`Chart::to_svg`] |
+//! | `json`  | yes     | [`Scene::to_json`] and [`Chart::to_json`] |
 
 mod axis;
 mod calendar;
 mod chart;
 mod describe;
+#[cfg(feature = "json")]
+mod json;
 mod mark;
 mod plot;
 mod scale;
