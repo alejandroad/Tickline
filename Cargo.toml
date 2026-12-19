@@ -8,7 +8,7 @@ license = "MIT"
 readme = "README.md"
 keywords = ["chart", "plot", "svg", "visualization", "accessibility"]
 categories = ["visualization", "graphics"]
-include = ["src/**/*.rs", "examples/**/*.rs", "tests/**/*", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+include = ["src/**/*.rs", "examples/**/*.rs", "tests/**/*", "benches/**/*.rs", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [features]
 default = ["svg", "json"]
@@ -21,6 +21,16 @@ json = []
 [[example]]
 name = "gallery"
 required-features = ["svg", "json"]
+
+[[bench]]
+name = "charts"
+harness = false
+required-features = ["svg", "json"]
+
+[dev-dependencies]
+# Benchmarks only, so users never download it. 0.8 needs Rust 1.86; plots and
+# rayon are off to keep the dev build small.
+criterion = { version = "0.7", default-features = false, features = ["cargo_bench_support"] }
 
 [lints.rust]
 unsafe_code = "forbid"

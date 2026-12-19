@@ -63,3 +63,36 @@ jobs:
         run: rustup toolchain install 1.85.0 --profile minimal
       - name: test
         run: cargo +1.85.0 test --all-features --locked
+
+  # Reports how a pull request changes the benchmarks, against its base on the
+  # same runner. Shared runners are noisy, so this never fails a pull request.
+  bench:
+    name: Benchmarks (report only)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Bench the base branch
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git checkout --quiet "$BASE_SHA"
+          cargo bench --bench charts -- --save-baseline base || echo "No benchmarks on the base branch."
+          git checkout --quiet -
+      - name: Bench this pull request against it
+        run: |
+          cargo bench --bench charts -- --baseline-lenient base | tee bench.txt
+          {
+            echo '### Benchmarks against the base branch'
+            echo '```'
+            grep -E '^[a-z_]+/|time:|change:|(No change|improved|regressed)' bench.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
