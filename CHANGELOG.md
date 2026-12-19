@@ -24,3 +24,5 @@ minor version may change the public API or the scene format.
   the scene for a renderer in another process or language.
 - `TextMetrics`, to measure labels with a real font.
 - `Time`, a local time that carries its UTC offset.
+- `@tickline/dom`, on npm: draws a scene from `to_json` in the browser, with a
+  crosshair, keyboard focus from point to point, a table view and pick events.

@@ -1,0 +1,38 @@
+{
+  "name": "@tickline/dom",
+  "version": "0.1.0",
+  "description": "Draws a Tickline chart in the browser, with a crosshair, keyboard focus and a table view. No dependencies.",
+  "keywords": [
+    "chart",
+    "svg",
+    "accessibility",
+    "tickline"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tickline.css": "./tickline.css"
+  },
+  "files": [
+    "dist",
+    "tickline.css"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "test": "node --test",
+    "size": "node -e \"const n = require('zlib').gzipSync(require('fs').readFileSync('dist/index.js')).length; console.log(n + ' bytes gzipped'); if (n > 8192) process.exit(1)\"",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0",
+    "typescript": "7.1.2"
+  }
+}

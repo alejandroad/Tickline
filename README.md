@@ -111,6 +111,13 @@ CSS, and any CSS rule overrides them. It has no `<style>` element and no
 .tl-level-4 { fill: #30d158; fill-opacity: 1; }
 ```
 
+## In a browser
+
+`@tickline/dom`, in this repository's `dom` folder, draws a scene from
+`to_json()` in the browser, with a crosshair, keyboard focus from point to
+point, and "Show as table". It has no dependencies and weighs about 4.5 KB
+gzipped.
+
 ## Measuring text
 
 Axes leave the room their labels need. Without a font, Tickline estimates label

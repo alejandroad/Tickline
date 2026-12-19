@@ -1,0 +1,16 @@
+/* Optional styles for @tickline/dom. Charts draw correctly without them. */
+
+/* Read by screen readers, not shown. */
+.tl-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The crosshair's ring already shows which point has focus. */
+.tl-point:focus {
+  outline: none;
+}
