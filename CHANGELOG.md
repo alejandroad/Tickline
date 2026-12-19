@@ -7,6 +7,8 @@ minor version may change the public API or the scene format.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
 ### Added
 
 - `Chart`: a builder for marks on a shared x and y scale, with `sparkline` and
@@ -27,4 +29,5 @@ minor version may change the public API or the scene format.
 - `@tickline/dom`, on npm: draws a scene from `to_json` in the browser, with a
   crosshair, keyboard focus from point to point, a table view and pick events.
 
-[Unreleased]: https://github.com/alejandroad/Tickline/commits/main
+[Unreleased]: https://github.com/alejandroad/Tickline/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/alejandroad/Tickline/releases/tag/v0.1.0
