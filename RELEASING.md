@@ -2,9 +2,12 @@
 
 The `tickline` crate and `@tickline/dom` share a version and are released
 together, from a tag. The [release workflow](.github/workflows/release.yml)
-runs CI, checks the tag against both manifests and the changelog, publishes
-both packages with trusted publishing (no stored tokens), and creates the
-GitHub release from the changelog.
+runs CI, checks the tag against both manifests and the changelog, publishes the
+crate with trusted publishing (no stored tokens), and creates the GitHub release
+from the changelog, with the `@tickline/dom` package file attached.
+
+`@tickline/dom` isn't on npm yet. The workflow skips npm until the package
+exists there, then publishes each new version by itself.
 
 ## Every release
 
@@ -25,26 +28,23 @@ GitHub release from the changelog.
 If a publish job fails, fix the cause and re-run the failed jobs. A version
 that is already on a registry is skipped.
 
-## The first release, once
+## Once: let the workflow publish the crate
 
-Neither registry can trust a workflow for a package that doesn't exist yet,
-so 0.1.0 is published by hand. The release commit is already made.
+0.1.0 was published by hand, because crates.io only trusts a workflow for a crate
+that already exists. Before the next version, open the crate's Settings →
+Trusted Publishing → Add → GitHub, and enter owner `alejandroad`, repository
+`Tickline`, workflow `release.yml` and environment `release`.
 
-1. **crates.io.** Sign in at crates.io with GitHub. Under Account Settings →
-   API Tokens, make a token with the `publish-new` scope for the crate
-   `tickline`, expiring soon. Then, from the repository's root:
+Optional: on GitHub, under Settings → Environments → `release`, add yourself as a
+required reviewer, so each publish waits for your approval.
 
-   ```sh
-   cargo login            # paste the token
-   cargo publish --dry-run
-   cargo publish
-   cargo logout
-   ```
+## When it's time: start publishing to npm
 
-   Revoke the token on crates.io afterwards.
-
-2. **npm.** At npmjs.com, create the free organization `tickline`: its name is
-   the `@tickline` scope. Then:
+1. At npmjs.com, create the free organization `tickline`: its name is the
+   `@tickline` scope.
+2. In `dom/README.md`, change the install command to `npm install @tickline/dom`,
+   and commit it.
+3. Publish the current version by hand:
 
    ```sh
    npm login
@@ -53,20 +53,7 @@ so 0.1.0 is published by hand. The release commit is already made.
    npm publish
    ```
 
-3. **Trusted publishing.** From now on only the release workflow publishes.
-   - crates.io: the crate's Settings → Trusted Publishing → Add → GitHub.
-     Owner `alejandroad`, repository `Tickline`, workflow `release.yml`,
-     environment `release`.
-   - npm: the package's Settings → Trusted publishing → GitHub Actions.
-     Organization or user `alejandroad`, repository `Tickline`, workflow
-     `release.yml`, environment `release`, allowing `npm publish`. Then, under
-     Publishing access, require two-factor authentication and disallow tokens.
-   - GitHub (optional): Settings → Environments → `release`, with yourself as
-     a required reviewer, so each publish waits for your approval.
-
-4. **Tag `v0.1.0`** as in step 4 above. Both versions are already published,
-   so the workflow skips them and creates the GitHub release.
-
-5. **Check** that crates.io, docs.rs and npm show 0.1.0, and that the README's
-   examples build from the published crate in a new project
-   (`cargo add tickline`).
+4. In the package's Settings → Trusted publishing → GitHub Actions, enter
+   organization or user `alejandroad`, repository `Tickline`, workflow
+   `release.yml` and environment `release`, and allow `npm publish`. Then, under
+   Publishing access, require two-factor authentication and disallow tokens.

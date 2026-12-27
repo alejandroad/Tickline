@@ -23,6 +23,17 @@ chart.destroy();
 `render` adds the chart at the end of `element`: the SVG, a "Show as table"
 button, the table, and a note for screen readers.
 
+## Installing
+
+It isn't on npm yet. Install the package file from a GitHub release:
+
+```sh
+npm install https://github.com/alejandroad/Tickline/releases/download/v0.1.0/tickline-dom-0.1.0.tgz
+```
+
+Your lockfile records its checksum, and `pnpm add` and `yarn add` take the same
+address.
+
 ## What it does
 
 | For | It gives |
