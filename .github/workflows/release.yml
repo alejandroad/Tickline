@@ -1,10 +1,12 @@
 # Publishes a release when a version tag such as `v0.1.0` is pushed: the
 # `tickline` crate to crates.io, `@tickline/dom` to npm, and a GitHub release
-# with the changelog's notes. Both registries use trusted publishing, so no
-# token is stored here. RELEASING.md has the steps.
+# with the changelog's notes and the `@tickline/dom` package file. Both
+# registries use trusted publishing, so no token is stored here. RELEASING.md
+# has the steps.
 #
 # A version that is already on a registry is skipped, so a failed run can be
-# re-run, and a version first published by hand can still be tagged.
+# re-run, and a version first published by hand can still be tagged. npm is
+# skipped until `@tickline/dom` has been published there once by hand.
 
 name: Release
 
@@ -99,20 +101,28 @@ jobs:
         with:
           node-version: 26
           registry-url: https://registry.npmjs.org
-      - name: Is this version already on npm?
-        id: published
+      - name: Does npm need this version?
+        id: npm
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          if npm view "@tickline/dom@${TAG#v}" version >/dev/null 2>&1; then
-            echo "yes=true" >> "$GITHUB_OUTPUT"
-            echo "@tickline/dom ${TAG#v} is already on npm; skipping."
+          if versions=$(npm view @tickline/dom versions --json 2> error.txt); then
+            if grep -qF "\"${TAG#v}\"" <<< "$versions"; then
+              echo "@tickline/dom ${TAG#v} is already on npm; skipping."
+            else
+              echo "publish=true" >> "$GITHUB_OUTPUT"
+            fi
+          elif grep -q E404 error.txt; then
+            echo "@tickline/dom is not on npm yet; skipping. RELEASING.md says how to start."
+          else
+            cat error.txt
+            exit 1
           fi
       - name: Install
-        if: steps.published.outputs.yes != 'true'
+        if: steps.npm.outputs.publish == 'true'
         run: npm ci
       - name: Publish
-        if: steps.published.outputs.yes != 'true'
+        if: steps.npm.outputs.publish == 'true'
         run: npm publish # builds first, through prepack
 
   github:
@@ -126,7 +136,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Create the release with the changelog's notes
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - name: Pack @tickline/dom
+        working-directory: dom
+        run: |
+          npm ci --ignore-scripts
+          npm pack --pack-destination ..
+      - name: Create the release with the changelog's notes and the package
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
@@ -136,4 +154,5 @@ jobs:
             exit 0
           fi
           awk -v head="## [${TAG#v}]" 'index($0, "## [") == 1 { on = index($0, head) == 1; next } /^\[.*\]: / { next } on' CHANGELOG.md > notes.md
-          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file notes.md
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file notes.md \
+            "tickline-dom-${TAG#v}.tgz"
