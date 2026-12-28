@@ -3,46 +3,28 @@ name = "tickline"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-description = "Small, accessible charts with no dependencies: data in, a drawn scene out, as SVG or JSON."
+description = "Clean, accessible charts in light and dark: plain data in, SVG or JSON out, no dependencies."
 license = "MIT"
 repository = "https://github.com/alejandroad/Tickline"
 documentation = "https://docs.rs/tickline"
 readme = "README.md"
-keywords = ["chart", "plot", "svg", "visualization", "accessibility"]
-categories = ["visualization", "graphics"]
-# Anchored with `/`: a bare name would also match `dom/README.md` and the
-# like at any depth.
+keywords = ["chart", "plot", "svg", "visualization", "sparkline"]
+categories = ["visualization", "graphics", "accessibility"]
+# Only what a user needs: the tests, the benchmarks and the README's images stay
+# in the repository. Anchored with `/`: a bare name would also match
+# `dom/README.md` and the like at any depth.
 include = [
     "/src/**/*.rs",
     "/examples/**/*.rs",
-    "/tests/**/*",
-    "/benches/**/*.rs",
     "/Cargo.toml",
     "/README.md",
     "/CHANGELOG.md",
     "/LICENSE",
 ]
 
-[features]
-default = ["svg", "json"]
-## Write a scene as an SVG document with `Scene::to_svg` and `Chart::to_svg`.
-svg = []
-## Write a scene as JSON with `Scene::to_json` and `Chart::to_json`, for a
-## renderer in another process or language, such as `@tickline/dom`.
-json = []
-
-[[example]]
-name = "gallery"
-required-features = ["svg", "json"]
-
-[[example]]
-name = "all_types"
-required-features = ["svg", "json"]
-
 [[bench]]
 name = "charts"
 harness = false
-required-features = ["svg", "json"]
 
 [dev-dependencies]
 # Benchmarks only, so users never download it. 0.8 needs Rust 1.86; plots and
@@ -55,6 +37,3 @@ missing_docs = "deny"
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }
-
-[package.metadata.docs.rs]
-all-features = true

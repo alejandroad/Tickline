@@ -14,3 +14,6 @@ disallowed-types = [
   { path = "std::collections::HashMap", reason = "random iteration order breaks determinism; use BTreeMap" },
   { path = "std::collections::HashSet", reason = "random iteration order breaks determinism; use BTreeSet" },
 ]
+
+# CI runs the tests on the minimum supported Rust too.
+check-incompatible-msrv-in-tests = true

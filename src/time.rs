@@ -1,7 +1,9 @@
 //! Local calendar time, without a time-zone database.
 
-/// Milliseconds in an hour.
-pub(crate) const HOUR: i64 = 3_600_000;
+use std::fmt;
+
+pub(crate) const SECOND: i64 = 1000;
+pub(crate) const MINUTE: i64 = 60 * SECOND;
 /// Milliseconds in a day.
 pub(crate) const DAY: i64 = 86_400_000;
 
@@ -12,10 +14,14 @@ pub(crate) const WEEKDAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"
 
 /// A local date and time, to the millisecond.
 ///
-/// A `Time` is what the wall clock showed where something happened. Tickline
-/// never consults a time-zone database: each value carries the UTC offset it
-/// was recorded at, so a run logged at 23:30 in New York stays on its day
-/// there. Weeks start on Monday.
+/// A `Time` is what the wall clock showed where something happened, so a run
+/// logged at 23:30 in New York stays on its day there. It holds no time zone,
+/// and Tickline consults no time-zone database.
+///
+/// Make one from a date with [`ymd`](Time::ymd) and [`at`](Time::at), or from
+/// a timestamp and its UTC offset with [`from_unix_ms`](Time::from_unix_ms). A
+/// date library's local date and time converts with the milliseconds it would
+/// have in UTC, and an offset of 0.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Time(i64);
 
@@ -50,12 +56,24 @@ impl Time {
         Self((first + day as i64 - 1).saturating_mul(DAY))
     }
 
-    /// The time a scale position stands for: the inverse of
-    /// [`Value::to_f64`](crate::Value::to_f64), for use in a
-    /// [formatter](crate::Scale::format).
+    /// The same date at a time of day. Hours and minutes past their end roll
+    /// over.
+    ///
+    /// ```
+    /// use tickline::Time;
+    ///
+    /// let run = Time::ymd(2026, 1, 5).at(18, 30);
+    /// assert_eq!(run.clock(), (18, 30, 0));
+    /// assert_eq!(run.to_string(), "5 Jan 2026 18:30");
+    /// ```
     #[must_use]
+    pub const fn at(self, hour: u32, minute: u32) -> Self {
+        let minutes = hour as i64 * 60 + minute as i64;
+        Self((self.day().saturating_mul(DAY)).saturating_add(minutes * MINUTE))
+    }
+
     #[allow(clippy::cast_possible_truncation)]
-    pub fn from_f64(value: f64) -> Self {
+    pub(crate) fn from_f64(value: f64) -> Self {
         Self(value.round() as i64)
     }
 
@@ -92,17 +110,41 @@ impl Time {
         self.0 as f64
     }
 
-    /// Hours and minutes past midnight.
+    /// The time of day as `(hour, minute, second)`, on a 24-hour clock.
+    #[must_use]
     #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-    pub(crate) const fn clock(self) -> (u32, u32) {
-        let ms = self.0.rem_euclid(DAY);
-        ((ms / HOUR) as u32, ((ms % HOUR) / 60_000) as u32)
+    pub const fn clock(self) -> (u32, u32, u32) {
+        let seconds = self.0.rem_euclid(DAY) / SECOND;
+        (
+            (seconds / 3600) as u32,
+            (seconds / 60 % 60) as u32,
+            (seconds % 60) as u32,
+        )
+    }
+
+    /// "14:05", or "14:05:30" when the seconds are not zero.
+    pub(crate) fn clock_label(self) -> String {
+        match self.clock() {
+            (hour, minute, 0) => format!("{hour:02}:{minute:02}"),
+            (hour, minute, second) => format!("{hour:02}:{minute:02}:{second:02}"),
+        }
     }
 
     /// "5 Jan 2026".
     pub(crate) fn day_label(self) -> String {
         let (y, m, d) = self.date();
         format!("{d} {} {y}", month_name(m))
+    }
+}
+
+/// "5 Jan 2026", or "5 Jan 2026 14:05" when it is not midnight.
+impl fmt::Display for Time {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.day_label())?;
+        if self.clock() == (0, 0, 0) {
+            return Ok(());
+        }
+        write!(f, " {}", self.clock_label())
     }
 }
 
@@ -171,11 +213,11 @@ mod tests {
 
     #[test]
     fn offsets_move_the_local_day() {
-        let utc = Time::ymd(2026, 1, 5).ms() + 2 * HOUR;
+        let utc = Time::ymd(2026, 1, 5).ms() + 120 * MINUTE;
         assert_eq!(Time::from_unix_ms(utc, -180).date(), (2026, 1, 4));
         assert_eq!(Time::from_unix_ms(utc, 0).date(), (2026, 1, 5));
         assert_eq!(Time::from_unix_ms(utc, 600).date(), (2026, 1, 5));
-        assert_eq!(Time::from_unix_ms(utc, 600).clock(), (12, 0));
+        assert_eq!(Time::from_unix_ms(utc, 600).clock(), (12, 0, 0));
     }
 
     #[test]

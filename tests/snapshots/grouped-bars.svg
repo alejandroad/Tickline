@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tl" width="320" height="180" viewBox="0 0 320 180" role="img" direction="ltr" font-family="system-ui, sans-serif" font-size="12" font-variant="tabular-nums" stroke-linecap="round" stroke-linejoin="round">
+<title>Best lifts</title>
+<desc>2025: 3 bars from Squat to Deadlift; lowest 97.5, highest 180. 2026: 3 bars from Squat to Deadlift; lowest 105, highest 187.5.</desc>
+<text class="tl-title" x="0" y="15" font-size="15" font-weight="600" color="#1a162e" fill="currentColor">Best lifts</text>
+<rect class="tl-swatch tl-series-0" x="1" y="26.68" width="10" height="10" rx="3" color="#8a00fc" fill="currentColor"/>
+<text class="tl-legend" x="18" y="36" color="#626079" fill="currentColor">2025</text>
+<rect class="tl-swatch tl-series-1" x="64.24" y="26.68" width="10" height="10" rx="3" color="#d91d83" fill="currentColor"/>
+<text class="tl-legend" x="81.24" y="36" color="#626079" fill="currentColor">2026</text>
+<polyline class="tl-grid" points="40,110.5 318,110.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-grid" points="40,64.5 318,64.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-axis" points="40,156.5 318,156.5" color="#626079" fill="none" stroke="currentColor" opacity="0.45"/>
+<text class="tl-tick" x="30" y="160.2" text-anchor="end" color="#626079" fill="currentColor">0</text>
+<text class="tl-tick" x="30" y="114.2" text-anchor="end" color="#626079" fill="currentColor">100</text>
+<text class="tl-tick" x="30" y="68.2" text-anchor="end" color="#626079" fill="currentColor">200</text>
+<text class="tl-tick" x="86.33" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">Squat</text>
+<text class="tl-tick" x="179" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">Bench</text>
+<text class="tl-tick" x="271.67" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">Deadlift</text>
+<linearGradient class="tl-bar tl-series-0" color="#8a00fc" id="tl-6d3cc7db9bcc3659" x2="0" y2="1">
+<stop stop-color="currentColor" stop-opacity="1"/>
+<stop offset="1" stop-color="currentColor" stop-opacity="0.82"/>
+</linearGradient>
+<path class="tl-bar tl-series-0" d="M57.27 90.45h19.56a8 8 0 0 1 8 8v57.55h-35.56v-57.55a8 8 0 0 1 8 -8z" color="#8a00fc" fill="url(#tl-6d3cc7db9bcc3659) currentColor"/>
+<path class="tl-bar tl-series-0" d="M149.93 111.15h19.57a8 8 0 0 1 8 8v36.85h-35.57v-36.85a8 8 0 0 1 8 -8z" color="#8a00fc" fill="url(#tl-6d3cc7db9bcc3659) currentColor"/>
+<path class="tl-bar tl-series-0" d="M242.6 73.2h19.57a8 8 0 0 1 8 8v74.8h-35.57v-74.8a8 8 0 0 1 8 -8z" color="#8a00fc" fill="url(#tl-6d3cc7db9bcc3659) currentColor"/>
+<linearGradient class="tl-bar tl-series-1" color="#d91d83" id="tl-05916afea9accd2d" x2="0" y2="1">
+<stop stop-color="currentColor" stop-opacity="1"/>
+<stop offset="1" stop-color="currentColor" stop-opacity="0.82"/>
+</linearGradient>
+<path class="tl-bar tl-series-1" d="M95.83 87h19.57a8 8 0 0 1 8 8v61h-35.57v-61a8 8 0 0 1 8 -8z" color="#d91d83" fill="url(#tl-05916afea9accd2d) currentColor"/>
+<path class="tl-bar tl-series-1" d="M188.5 107.7h19.57a8 8 0 0 1 8 8v40.3h-35.57v-40.3a8 8 0 0 1 8 -8z" color="#d91d83" fill="url(#tl-05916afea9accd2d) currentColor"/>
+<path class="tl-bar tl-series-1" d="M281.17 69.75h19.56a8 8 0 0 1 8 8v78.25h-35.56v-78.25a8 8 0 0 1 8 -8z" color="#d91d83" fill="url(#tl-05916afea9accd2d) currentColor"/>
+<text class="tl-value" x="67.05" y="85.45" text-anchor="middle" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">142.5</text>
+<text class="tl-value" x="159.72" y="106.15" text-anchor="middle" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">97.5</text>
+<text class="tl-value" x="252.38" y="68.2" text-anchor="middle" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">180</text>
+<text class="tl-value" x="105.62" y="82" text-anchor="middle" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">150</text>
+<text class="tl-value" x="198.28" y="102.7" text-anchor="middle" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">105</text>
+<text class="tl-value" x="290.95" y="64.75" text-anchor="middle" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">187.5</text>
+</svg>

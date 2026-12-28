@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tl" width="320" height="180" viewBox="0 0 320 180" role="img" direction="ltr" font-family="system-ui, sans-serif" font-size="12" font-variant="tabular-nums" stroke-linecap="round" stroke-linejoin="round">
+<title>Weekly volume</title>
+<desc>9 points from 5 Jan 2026 to 2 Mar 2026; lowest 9,000, highest 11,800.</desc>
+<polyline class="tl-grid" points="40,108.5 318,108.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-grid" points="40,60.5 318,60.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-grid" points="40,12.5 318,12.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-axis" points="40,156.5 318,156.5" color="#626079" fill="none" stroke="currentColor" opacity="0.45"/>
+<text class="tl-tick" x="30" y="160.2" text-anchor="end" color="#626079" fill="currentColor">0</text>
+<text class="tl-tick" x="30" y="112.2" text-anchor="end" color="#626079" fill="currentColor">5k</text>
+<text class="tl-tick" x="30" y="64.2" text-anchor="end" color="#626079" fill="currentColor">10k</text>
+<text class="tl-tick" x="30" y="16.2" text-anchor="end" color="#626079" fill="currentColor">15k</text>
+<text class="tl-tick" x="50" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">5 Jan</text>
+<text class="tl-tick" x="113.23" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">19 Jan</text>
+<text class="tl-tick" x="176.45" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">2 Feb</text>
+<text class="tl-tick" x="239.68" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">16 Feb</text>
+<text class="tl-tick" x="302.9" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">2 Mar</text>
+<linearGradient class="tl-area tl-series-0" color="#8a00fc" id="tl-069b43ff6462d7b9" x2="0" y2="1">
+<stop stop-color="currentColor" stop-opacity="0.36"/>
+<stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+</linearGradient>
+<polygon class="tl-area tl-series-0" points="50,69.6 81.61,62.88 113.23,56.16 144.84,49.44 147.71,48.78 150.59,48.04 153.46,47.24 156.33,46.43 159.21,45.63 162.08,44.87 164.95,44.17 167.83,43.58 170.7,43.12 173.58,42.83 176.45,42.72 178.21,42.91 179.96,43.44 181.72,44.28 183.48,45.39 185.23,46.7 186.99,48.2 188.74,49.82 190.5,51.53 192.26,53.28 194.01,55.03 195.77,56.74 197.53,58.36 199.28,59.86 201.04,61.17 202.79,62.28 204.55,63.12 206.31,63.65 208.06,63.84 210.94,63.73 213.81,63.44 216.68,62.98 219.56,62.39 222.43,61.69 225.31,60.93 228.18,60.13 231.05,59.32 233.93,58.52 236.8,57.78 239.68,57.12 271.29,50.4 302.9,43.68 302.9,156 50,156" color="#8a00fc" fill="url(#tl-069b43ff6462d7b9)"/>
+<polyline class="tl-line tl-series-0" points="50,69.6 81.61,62.88 113.23,56.16 144.84,49.44 147.71,48.78 150.59,48.04 153.46,47.24 156.33,46.43 159.21,45.63 162.08,44.87 164.95,44.17 167.83,43.58 170.7,43.12 173.58,42.83 176.45,42.72 178.21,42.91 179.96,43.44 181.72,44.28 183.48,45.39 185.23,46.7 186.99,48.2 188.74,49.82 190.5,51.53 192.26,53.28 194.01,55.03 195.77,56.74 197.53,58.36 199.28,59.86 201.04,61.17 202.79,62.28 204.55,63.12 206.31,63.65 208.06,63.84 210.94,63.73 213.81,63.44 216.68,62.98 219.56,62.39 222.43,61.69 225.31,60.93 228.18,60.13 231.05,59.32 233.93,58.52 236.8,57.78 239.68,57.12 271.29,50.4 302.9,43.68" color="#8a00fc" fill="none" stroke="currentColor" stroke-width="2.5"/>
+</svg>

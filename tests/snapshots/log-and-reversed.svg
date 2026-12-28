@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tl" width="320" height="180" viewBox="0 0 320 180" role="img" direction="ltr" font-family="system-ui, sans-serif" font-size="12" font-variant="tabular-nums" stroke-linecap="round" stroke-linejoin="round">
+<title>3 points from 400 m to 42,195 m; lowest 3:25, highest 5:18.</title>
+<text class="tl-label" x="0" y="12" color="#626079" fill="currentColor">Pace</text>
+<polyline class="tl-grid" points="40,32.5 318,32.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-grid" points="40,85.5 318,85.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-grid" points="40,139.5 318,139.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<text class="tl-tick" x="30" y="36.2" text-anchor="end" color="#626079" fill="currentColor">2:00</text>
+<text class="tl-tick" x="30" y="89.7" text-anchor="end" color="#626079" fill="currentColor">4:00</text>
+<text class="tl-tick" x="30" y="143.2" text-anchor="end" color="#626079" fill="currentColor">6:00</text>
+<text class="tl-tick" x="100.75" y="156.6" text-anchor="middle" color="#626079" fill="currentColor">1,000 m</text>
+<text class="tl-tick" x="228.27" y="156.6" text-anchor="middle" color="#626079" fill="currentColor">10,000 m</text>
+<text class="tl-label" x="179" y="176.4" text-anchor="middle" color="#626079" fill="currentColor">Distance</text>
+<polyline class="tl-line tl-series-0" points="50,69.9 75.7,74.43 101.39,79.01 127.09,83.72 152.93,88.61 178.78,93.66 204.62,98.83 230.47,104.1 256.31,109.45 282.16,114.85 308,120.28" color="#8a00fc" fill="none" stroke="currentColor" stroke-width="2.5"/>
+</svg>

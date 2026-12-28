@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tl" width="320" height="180" viewBox="0 0 320 180" role="img" direction="ltr" font-family="system-ui, sans-serif" font-size="12" font-variant="tabular-nums" stroke-linecap="round" stroke-linejoin="round">
+<title>Most trained</title>
+<desc>3 bars from Back squat to Row; lowest 40, highest 212.</desc>
+<text class="tl-title" x="0" y="15" font-size="15" font-weight="600" color="#1a162e" fill="currentColor">Most trained</text>
+<polyline class="tl-grid" points="188.5,36 188.5,156" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-grid" points="276.5,36 276.5,156" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-axis" points="101.5,36 101.5,156" color="#626079" fill="none" stroke="currentColor" opacity="0.45"/>
+<text class="tl-tick" x="91" y="60.2" text-anchor="end" color="#626079" fill="currentColor">Back squat</text>
+<text class="tl-tick" x="91" y="100.2" text-anchor="end" color="#626079" fill="currentColor">Overhead press</text>
+<text class="tl-tick" x="91" y="140.2" text-anchor="end" color="#626079" fill="currentColor">Row</text>
+<text class="tl-tick" x="101" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">0</text>
+<text class="tl-tick" x="188.89" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">100</text>
+<text class="tl-tick" x="276.77" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">200</text>
+<linearGradient class="tl-bar tl-series-0" color="#8a00fc" id="tl-8783e161c6a934fd">
+<stop stop-color="currentColor" stop-opacity="0.82"/>
+<stop offset="1" stop-color="currentColor" stop-opacity="1"/>
+</linearGradient>
+<path class="tl-bar tl-series-0" d="M101 122.4h27.15a8 8 0 0 1 8 8v11.2a8 8 0 0 1 -8 8h-27.15v-27.2z" color="#8a00fc" fill="url(#tl-8783e161c6a934fd) currentColor"/>
+<path class="tl-bar tl-series-0" d="M101 82.4h67.58a8 8 0 0 1 8 8v11.2a8 8 0 0 1 -8 8h-67.58v-27.2z" color="#8a00fc" fill="url(#tl-8783e161c6a934fd) currentColor"/>
+<path class="tl-bar tl-series-0" d="M101 42.4h178.32a8 8 0 0 1 8 8v11.2a8 8 0 0 1 -8 8h-178.32v-27.2z" color="#8a00fc" fill="url(#tl-8783e161c6a934fd) currentColor"/>
+<text class="tl-value" x="142.15" y="140.2" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">40</text>
+<text class="tl-value" x="182.58" y="100.2" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">86</text>
+<text class="tl-value" x="293.32" y="60.2" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">212</text>
+</svg>

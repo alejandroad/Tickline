@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tl" width="320" height="180" viewBox="0 0 320 180" role="img" direction="ltr" font-family="system-ui, sans-serif" font-size="12" font-variant="tabular-nums" stroke-linecap="round" stroke-linejoin="round">
+<title>Three lifts</title>
+<desc>Deadlift: 8 points from 5 Jan 2026 to 23 Feb 2026; lowest 140 kg, highest 144 kg. Squat: 8 points from 5 Jan 2026 to 23 Feb 2026; lowest 110 kg, highest 114 kg. Bench: 8 points from 5 Jan 2026 to 23 Feb 2026; lowest 80 kg, highest 84 kg. Goal: 130 kg. Meet: 2 Feb 2026.</desc>
+<text class="tl-title" x="0" y="15" font-size="15" font-weight="600" color="#1a162e" fill="currentColor">Three lifts</text>
+<text class="tl-label" x="0" y="36" color="#626079" fill="currentColor">Load</text>
+<polyline class="tl-swatch tl-series-0" points="122.3,31.68 131.3,31.68" color="#8a00fc" fill="none" stroke="currentColor" stroke-width="3"/>
+<text class="tl-legend" x="138.8" y="36" color="#626079" fill="currentColor">Deadlift</text>
+<polyline class="tl-swatch tl-series-1" points="201.02,31.68 210.02,31.68" color="#d91d83" fill="none" stroke="currentColor" stroke-width="3"/>
+<text class="tl-legend" x="217.52" y="36" color="#626079" fill="currentColor">Squat</text>
+<polyline class="tl-swatch tl-series-2" points="267.74,31.68 276.74,31.68" color="#009bc6" fill="none" stroke="currentColor" stroke-width="3"/>
+<text class="tl-legend" x="284.24" y="36" color="#626079" fill="currentColor">Bench</text>
+<polyline class="tl-grid" points="50,156.5 284,156.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-grid" points="50,113.5 284,113.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-grid" points="50,71.5 284,71.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<text class="tl-tick" x="40" y="160.2" text-anchor="end" color="#626079" fill="currentColor">50 kg</text>
+<text class="tl-tick" x="40" y="117.7" text-anchor="end" color="#626079" fill="currentColor">100 kg</text>
+<text class="tl-tick" x="40" y="75.2" text-anchor="end" color="#626079" fill="currentColor">150 kg</text>
+<text class="tl-tick" x="60" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">5 Jan</text>
+<text class="tl-tick" x="121.14" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">19 Jan</text>
+<text class="tl-tick" x="182.29" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">2 Feb</text>
+<text class="tl-tick" x="243.43" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">16 Feb</text>
+<polyline class="tl-line tl-series-0" points="60,79.5 90.57,78.65 121.14,76.1 151.71,77.8 182.29,77.8 212.86,76.1 243.43,78.65 274,79.5" color="#8a00fc" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<polyline class="tl-line tl-series-1" points="60,105 67.64,104.89 75.29,104.73 82.93,104.5 90.57,104.15 94.94,103.83 99.31,103.4 103.67,102.91 108.04,102.43 112.41,102.01 116.78,101.71 121.14,101.6 126.24,101.73 131.33,102.04 136.43,102.45 141.52,102.86 146.62,103.17 151.71,103.3 182.29,103.3 187.38,103.17 192.48,102.86 197.57,102.45 202.67,102.04 207.76,101.73 212.86,101.6 217.22,101.71 221.59,102.01 225.96,102.43 230.33,102.91 234.69,103.4 239.06,103.83 243.43,104.15 251.07,104.5 258.71,104.73 266.36,104.89 274,105" color="#d91d83" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<polyline class="tl-line tl-series-2" points="60,130.5 90.57,130.5 90.57,129.65 121.14,129.65 121.14,127.1 151.71,127.1 151.71,128.8 212.86,128.8 212.86,127.1 243.43,127.1 243.43,129.65 274,129.65 274,130.5" color="#009bc6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<polyline class="tl-rule" points="50,88 284,88" color="#1a162e" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<polyline class="tl-rule" points="182.29,71 182.29,156" color="#1a162e" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="butt"/>
+<text class="tl-label" x="182.29" y="65" text-anchor="middle" color="#626079" fill="currentColor">Meet</text>
+<text class="tl-label" x="290" y="92.2" color="#626079" fill="currentColor">Goal</text>
+</svg>

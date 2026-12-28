@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tl" width="320" height="180" viewBox="0 0 320 180" role="img" direction="ltr" font-family="system-ui, sans-serif" font-size="12" font-variant="tabular-nums" stroke-linecap="round" stroke-linejoin="round">
+<title>Change</title>
+<desc>3 bars from Mon to Wed; lowest −40, highest 40.</desc>
+<text class="tl-title" x="0" y="15" font-size="15" font-weight="600" color="#1a162e" fill="currentColor">Change</text>
+<polyline class="tl-grid" points="40,140.5 318,140.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-grid" points="40,44.5 318,44.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-axis" points="40,92.5 318,92.5" color="#626079" fill="none" stroke="currentColor" opacity="0.45"/>
+<text class="tl-tick" x="30" y="144.2" text-anchor="end" color="#626079" fill="currentColor">−50</text>
+<text class="tl-tick" x="30" y="96.2" text-anchor="end" color="#626079" fill="currentColor">0</text>
+<text class="tl-tick" x="30" y="48.2" text-anchor="end" color="#626079" fill="currentColor">50</text>
+<text class="tl-tick" x="86.33" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">Mon</text>
+<text class="tl-tick" x="179" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">Tue</text>
+<text class="tl-tick" x="271.67" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">Wed</text>
+<linearGradient class="tl-bar tl-series-0" color="#8a00fc" id="tl-beab09b1d8dcfd26" x2="0" y2="1">
+<stop stop-color="currentColor" stop-opacity="0.82"/>
+<stop offset="1" stop-color="currentColor" stop-opacity="1"/>
+</linearGradient>
+<path class="tl-bar tl-series-0" d="M58.33 92h56v30.4a8 8 0 0 1 -8 8h-40a8 8 0 0 1 -8 -8v-30.4z" color="#8a00fc" fill="url(#tl-beab09b1d8dcfd26) currentColor"/>
+<linearGradient class="tl-bar tl-series-0" color="#8a00fc" id="tl-ff708bb16c5cbc72" x2="0" y2="1">
+<stop stop-color="currentColor" stop-opacity="1"/>
+<stop offset="1" stop-color="currentColor" stop-opacity="0.82"/>
+</linearGradient>
+<path class="tl-bar tl-series-0" d="M159 53.6h40a8 8 0 0 1 8 8v30.4h-56v-30.4a8 8 0 0 1 8 -8z" color="#8a00fc" fill="url(#tl-ff708bb16c5cbc72) currentColor"/>
+<path class="tl-bar tl-series-0" d="M243.67 92h56v3.52a8 8 0 0 1 -8 8h-40a8 8 0 0 1 -8 -8v-3.52z" color="#8a00fc" fill="url(#tl-beab09b1d8dcfd26) currentColor"/>
+<text class="tl-value" x="86.33" y="144" text-anchor="middle" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">−40</text>
+<text class="tl-value" x="179" y="48.6" text-anchor="middle" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">40</text>
+<text class="tl-value" x="271.67" y="117.12" text-anchor="middle" color="#1a162e" fill="currentColor" stroke="#ffffff" stroke-width="3" paint-order="stroke">−12</text>
+</svg>

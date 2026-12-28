@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tl" width="320" height="180" viewBox="0 0 320 180" role="img" direction="ltr" font-family="system-ui, sans-serif" font-size="12" font-variant="tabular-nums" stroke-linecap="round" stroke-linejoin="round">
+<title>Easy: 3 points from 5 km to 10 km; lowest 25:00, highest 53:20. Tempo: 2 points from 3 km to 5 km; lowest 11:40, highest 21:40.</title>
+<circle class="tl-swatch tl-series-0" cx="6" cy="7.68" r="4.5" color="#8a00fc" fill="currentColor"/>
+<text class="tl-legend" x="18" y="12" color="#626079" fill="currentColor">Easy</text>
+<polygon class="tl-swatch tl-series-1" points="67.92,2.05 73.54,7.68 67.92,13.31 62.29,7.68" color="#d91d83" fill="currentColor"/>
+<text class="tl-legend" x="79.92" y="12" color="#626079" fill="currentColor">Tempo</text>
+<polyline class="tl-grid" points="55,85.5 318,85.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-grid" points="55,32.5 318,32.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-axis" points="55,139.5 318,139.5" color="#626079" fill="none" stroke="currentColor" opacity="0.45"/>
+<text class="tl-tick" x="45" y="143.2" text-anchor="end" color="#626079" fill="currentColor">0:00:00</text>
+<text class="tl-tick" x="45" y="89.7" text-anchor="end" color="#626079" fill="currentColor">0:30:00</text>
+<text class="tl-tick" x="45" y="36.2" text-anchor="end" color="#626079" fill="currentColor">1:00:00</text>
+<text class="tl-tick" x="98.79" y="156.6" text-anchor="middle" color="#626079" fill="currentColor">4 km</text>
+<text class="tl-tick" x="166.37" y="156.6" text-anchor="middle" color="#626079" fill="currentColor">6 km</text>
+<text class="tl-tick" x="233.94" y="156.6" text-anchor="middle" color="#626079" fill="currentColor">8 km</text>
+<text class="tl-tick" x="301.52" y="156.6" text-anchor="middle" color="#626079" fill="currentColor">10 km</text>
+<text class="tl-label" x="186.5" y="176.4" text-anchor="middle" color="#626079" fill="currentColor">Distance</text>
+<circle class="tl-dot tl-series-0" cx="132.58" cy="94.42" r="5.5" color="#8a00fc" fill="currentColor" stroke="#ffffff" stroke-width="2"/>
+<circle class="tl-dot tl-series-0" cx="217.05" cy="70.64" r="5.5" color="#8a00fc" fill="currentColor" stroke="#ffffff" stroke-width="2"/>
+<circle class="tl-dot tl-series-0" cx="301.52" cy="43.89" r="5.5" color="#8a00fc" fill="currentColor" stroke="#ffffff" stroke-width="2"/>
+<polygon class="tl-dot tl-series-1" points="65,111.32 71.88,118.19 65,125.07 58.13,118.19" color="#d91d83" fill="currentColor" stroke="#ffffff" stroke-width="2"/>
+<polygon class="tl-dot tl-series-1" points="132.58,93.49 139.45,100.36 132.58,107.24 125.7,100.36" color="#d91d83" fill="currentColor" stroke="#ffffff" stroke-width="2"/>
+</svg>

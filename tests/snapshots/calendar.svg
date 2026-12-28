@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tl" width="320" height="180" viewBox="0 0 320 180" role="img" direction="ltr" font-family="system-ui, sans-serif" font-size="12" font-variant="tabular-nums" stroke-linecap="round" stroke-linejoin="round">
+<title>Training</title>
+<desc>Sets: 90 days from Mon 5 Jan 2026 to Sat 4 Apr 2026; 83 above zero, the highest 12 on Fri 16 Jan 2026. Run: 1 day.</desc>
+<text class="tl-title" x="0" y="15" font-size="15" font-weight="600" color="#1a162e" fill="currentColor">Training</text>
+<circle class="tl-swatch tl-series-1" cx="6" cy="31.68" r="4.5" color="#d91d83" fill="currentColor"/>
+<text class="tl-legend" x="18" y="36" color="#626079" fill="currentColor">Run</text>
+<text class="tl-tick" x="26" y="71.82" text-anchor="end" color="#626079" fill="currentColor">Mon</text>
+<text class="tl-tick" x="26" y="99.25" text-anchor="end" color="#626079" fill="currentColor">Wed</text>
+<text class="tl-tick" x="26" y="126.68" text-anchor="end" color="#626079" fill="currentColor">Fri</text>
+<text class="tl-tick" x="26" y="154.11" text-anchor="end" color="#626079" fill="currentColor">Sun</text>
+<text class="tl-tick" x="34" y="56" color="#626079" fill="currentColor">Jan</text>
+<text class="tl-tick" x="75.14" y="56" color="#626079" fill="currentColor">Feb</text>
+<text class="tl-tick" x="130" y="56" color="#626079" fill="currentColor">Mar</text>
+<text class="tl-tick" x="198.57" y="56" color="#626079" fill="currentColor">Apr</text>
+<text class="tl-tick" x="119.61" y="175.6" color="#626079" fill="currentColor">0</text>
+<text class="tl-tick" x="212.29" y="175.6" text-anchor="end" color="#626079" fill="currentColor">12</text>
+<rect class="tl-key tl-level-0" x="133.17" y="166.4" width="10" height="10" rx="2.5" color="#e9e8f3" fill="currentColor"/>
+<rect class="tl-key tl-level-1" x="145.17" y="166.4" width="10" height="10" rx="2.5" color="#c299fe" fill="currentColor"/>
+<rect class="tl-key tl-level-2" x="157.17" y="166.4" width="10" height="10" rx="2.5" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-key tl-level-3" x="169.17" y="166.4" width="10" height="10" rx="2.5" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-key tl-level-4" x="181.17" y="166.4" width="10" height="10" rx="2.5" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-0" x="34" y="62" width="11.25" height="11.25" rx="2.47" color="#e9e8f3" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="34" y="75.71" width="11.25" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="34" y="89.43" width="11.25" height="11.24" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="34" y="103.14" width="11.25" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="34" y="116.86" width="11.25" height="11.24" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="34" y="130.57" width="11.25" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="34" y="144.29" width="11.25" height="11.24" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="47.71" y="62" width="11.25" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="47.71" y="75.71" width="11.25" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="47.71" y="89.43" width="11.25" height="11.24" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="47.71" y="103.14" width="11.25" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="47.71" y="116.86" width="11.25" height="11.24" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="47.71" y="130.57" width="11.25" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-0" x="47.71" y="144.29" width="11.25" height="11.24" rx="2.47" color="#e9e8f3" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="61.43" y="62" width="11.24" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="61.43" y="75.71" width="11.24" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="61.43" y="89.43" width="11.24" height="11.24" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="61.43" y="103.14" width="11.24" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="61.43" y="116.86" width="11.24" height="11.24" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="61.43" y="130.57" width="11.24" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="61.43" y="144.29" width="11.24" height="11.24" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="75.14" y="62" width="11.25" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="75.14" y="75.71" width="11.25" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="75.14" y="89.43" width="11.25" height="11.24" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="75.14" y="103.14" width="11.25" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="75.14" y="116.86" width="11.25" height="11.24" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-0" x="75.14" y="130.57" width="11.25" height="11.25" rx="2.47" color="#e9e8f3" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="75.14" y="144.29" width="11.25" height="11.24" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="88.86" y="62" width="11.24" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="88.86" y="75.71" width="11.24" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="88.86" y="89.43" width="11.24" height="11.24" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="88.86" y="103.14" width="11.24" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="88.86" y="116.86" width="11.24" height="11.24" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="88.86" y="130.57" width="11.24" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="88.86" y="144.29" width="11.24" height="11.24" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="102.57" y="62" width="11.25" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="102.57" y="75.71" width="11.25" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="102.57" y="89.43" width="11.25" height="11.24" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="102.57" y="103.14" width="11.25" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-0" x="102.57" y="116.86" width="11.25" height="11.24" rx="2.47" color="#e9e8f3" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="102.57" y="130.57" width="11.25" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="102.57" y="144.29" width="11.25" height="11.24" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="116.29" y="62" width="11.24" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="116.29" y="75.71" width="11.24" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="116.29" y="89.43" width="11.24" height="11.24" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="116.29" y="103.14" width="11.24" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="116.29" y="116.86" width="11.24" height="11.24" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="116.29" y="130.57" width="11.24" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="116.29" y="144.29" width="11.24" height="11.24" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="130" y="62" width="11.25" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="130" y="75.71" width="11.25" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="130" y="89.43" width="11.25" height="11.24" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-0" x="130" y="103.14" width="11.25" height="11.25" rx="2.47" color="#e9e8f3" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="130" y="116.86" width="11.25" height="11.24" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="130" y="130.57" width="11.25" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="130" y="144.29" width="11.25" height="11.24" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="143.71" y="62" width="11.25" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="143.71" y="75.71" width="11.25" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="143.71" y="89.43" width="11.25" height="11.24" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="143.71" y="103.14" width="11.25" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="143.71" y="116.86" width="11.25" height="11.24" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="143.71" y="130.57" width="11.25" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="143.71" y="144.29" width="11.25" height="11.24" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="157.43" y="62" width="11.24" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="157.43" y="75.71" width="11.24" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-0" x="157.43" y="89.43" width="11.24" height="11.24" rx="2.47" color="#e9e8f3" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="157.43" y="103.14" width="11.24" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="157.43" y="116.86" width="11.24" height="11.24" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="157.43" y="130.57" width="11.24" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="157.43" y="144.29" width="11.24" height="11.24" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="171.14" y="62" width="11.25" height="11.25" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="171.14" y="75.71" width="11.25" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="171.14" y="89.43" width="11.25" height="11.24" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="171.14" y="103.14" width="11.25" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="171.14" y="116.86" width="11.25" height="11.24" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="171.14" y="130.57" width="11.25" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="171.14" y="144.29" width="11.25" height="11.24" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="184.86" y="62" width="11.24" height="11.25" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-0" x="184.86" y="75.71" width="11.24" height="11.25" rx="2.47" color="#e9e8f3" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="184.86" y="89.43" width="11.24" height="11.24" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="184.86" y="103.14" width="11.24" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="184.86" y="116.86" width="11.24" height="11.24" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="184.86" y="130.57" width="11.24" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-3" x="184.86" y="144.29" width="11.24" height="11.24" rx="2.47" color="#6f00f4" fill="currentColor"/>
+<rect class="tl-cell tl-level-1" x="198.57" y="62" width="11.25" height="11.25" rx="2.47" color="#c299fe" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="198.57" y="75.71" width="11.25" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="198.57" y="89.43" width="11.25" height="11.24" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="198.57" y="103.14" width="11.25" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<rect class="tl-cell tl-level-2" x="198.57" y="116.86" width="11.25" height="11.24" rx="2.47" color="#9d64fd" fill="currentColor"/>
+<rect class="tl-cell tl-level-4" x="198.57" y="130.57" width="11.25" height="11.25" rx="2.47" color="#380097" fill="currentColor"/>
+<circle class="tl-dot tl-series-1" cx="94.48" cy="81.34" r="4.34" color="#d91d83" fill="currentColor" stroke="#ffffff"/>
+</svg>

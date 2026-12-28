@@ -1,193 +1,241 @@
-//! A scale resolved over the data onto pixels: its domain, ticks and labels.
+//! Axes: how values are placed, named and written.
 
-use crate::Time;
-use crate::scale::{Format, Kind, Scale, band_index};
-use crate::ticks::{self, Unit, number};
-use crate::time::DAY;
+use std::fmt;
+use std::ops::{Bound, RangeBounds};
+use std::sync::Arc;
 
-pub(crate) struct Axis {
-    kind: Kind,
-    /// The domain, after the scale's transform (log10 for a log scale).
-    t0: f64,
-    t1: f64,
-    /// Pixel positions of the domain's start and end.
-    pub(crate) r0: f64,
-    pub(crate) r1: f64,
-    pub(crate) ticks: Vec<(f64, String)>,
-    format: Option<Format>,
-    /// Whether values need a time of day, not only a date.
-    hours: bool,
+use crate::format::{Detail, Style, clean};
+use crate::value::number;
+use crate::{Time, Value};
+
+/// How a chart's x or y values are placed, named and written.
+///
+/// An axis takes its type from the data: numbers get a number line, times a
+/// calendar, and names a slot each. So most charts need no axis at all, and
+/// the rest set only what differs.
+///
+/// ```
+/// use tickline::{Axis, Chart, Line};
+///
+/// // Pace by distance: a log x, and lower (faster) is higher on the chart.
+/// let chart = Chart::new()
+///     .x(Axis::new().label("Distance").unit("m").log())
+///     .y(Axis::new().label("Pace per km").duration().reverse())
+///     .mark(Line::new([(400, 210), (1609, 245), (5000, 270), (21_097, 300)]));
+/// let scene = chart.scene();
+/// assert_eq!(scene.label(&scene.points[1]), "1,609 m: 4:05");
+/// ```
+///
+/// # How numbers are written
+///
+/// The labels of one axis always match: the same number of decimals, the same
+/// unit, and digits of equal width. [`unit`](Axis::unit),
+/// [`prefix`](Axis::prefix), [`percent`](Axis::percent),
+/// [`compact`](Axis::compact) and [`duration`](Axis::duration) cover the usual
+/// styles, and [`format`](Axis::format) covers everything else. They are for
+/// numbers: times are written as dates, or by your
+/// [`format_time`](Axis::format_time), and categories by their names.
+///
+/// A single value keeps up to three decimals of its own, and is rounded if it
+/// has more: 102.125 stays, and an average of 168.017647 reads "168.02".
+#[derive(Clone, Debug, Default)]
+#[must_use]
+pub struct Axis {
+    pub(crate) label: String,
+    pub(crate) style: Style,
+    pub(crate) log: bool,
+    pub(crate) reverse: bool,
+    /// The ends that are fixed, and whether they are times.
+    pub(crate) domain: [Option<f64>; 2],
+    pub(crate) dated: bool,
+    pub(crate) categories: Vec<String>,
+    pub(crate) width: u32,
+    pub(crate) number: Option<Format<f64>>,
+    pub(crate) time: Option<Format<Time>>,
 }
 
 impl Axis {
-    /// Resolves `scale` over the data's `extent` onto pixels `range`, with
-    /// about `count` ticks.
-    #[allow(clippy::cast_precision_loss)]
-    pub(crate) fn new(
-        scale: &Scale,
-        extent: Option<[f64; 2]>,
-        range: [f64; 2],
-        count: usize,
-    ) -> Self {
-        let mut hours = false;
-        let (domain, ticks) = match &scale.kind {
-            Kind::Band(labels) => {
-                let ticks = labels.iter().enumerate().filter(|(_, l)| !l.is_empty());
-                let domain = [-0.5, labels.len().max(1) as f64 - 0.5];
-                (domain, ticks.map(|(i, l)| (i as f64, l.clone())).collect())
-            }
-            kind => {
-                let (domain, values, unit) = continuous(kind, scale.domain, extent, count);
-                hours = unit == Unit::Hour;
-                let label = |v: f64| match (&scale.format, kind) {
-                    (Some(format), _) => format.call(v),
-                    (None, Kind::Time) => ticks::time_label(v, unit),
-                    (None, _) => number(v),
-                };
-                (domain, values.into_iter().map(|v| (v, label(v))).collect())
-            }
+    /// An axis with nothing set.
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Names the axis, such as "Volume". The name is drawn, and heads the
+    /// axis's column in the table.
+    pub fn label(mut self, label: impl Into<String>) -> Self {
+        self.label = label.into();
+        self
+    }
+
+    /// Writes a unit after each value: `unit("kg")` gives "102.5 kg". A `%` or
+    /// `°` closes up to the number.
+    pub fn unit(mut self, unit: impl Into<String>) -> Self {
+        self.style.unit = unit.into();
+        self
+    }
+
+    /// Writes a symbol before each value: `prefix("$")` gives "$12,500".
+    pub fn prefix(mut self, prefix: impl Into<String>) -> Self {
+        self.style.prefix = prefix.into();
+        self
+    }
+
+    /// Writes fractions as percentages: 0.25 is "25%".
+    pub fn percent(mut self) -> Self {
+        self.style.percent = true;
+        self
+    }
+
+    /// Shortens large tick labels: "0, 5k, 10k", then M, B and T. Points and
+    /// the table keep the full number.
+    pub fn compact(mut self) -> Self {
+        self.style.compact = true;
+        self
+    }
+
+    /// Reads numbers as seconds, and writes them as a clock: 330 is "5:30" and
+    /// 3930 is "1:05:30". Ticks fall on whole seconds, minutes and hours.
+    pub fn duration(mut self) -> Self {
+        self.style.clock = true;
+        self
+    }
+
+    /// Writes numbers your way, in place of the styles above. The function
+    /// gets each tick and each value.
+    ///
+    /// ```
+    /// use tickline::{Axis, Chart, Line};
+    ///
+    /// // Values arrive in hundredths of a kilogram.
+    /// let scene = Chart::new()
+    ///     .y(Axis::new().format(|v| format!("{:.1} kg", v / 100.0)))
+    ///     .mark(Line::new([(1, 10_000), (2, 10_250)]))
+    ///     .scene();
+    /// assert_eq!(scene.points[1].y_text, "102.5 kg");
+    /// ```
+    pub fn format(mut self, format: impl Fn(f64) -> String + Send + Sync + 'static) -> Self {
+        self.number = Some(Format(Arc::new(format)));
+        self
+    }
+
+    /// Writes times your way, on a time axis.
+    ///
+    /// ```
+    /// use tickline::{Axis, Chart, Line, Time};
+    ///
+    /// let day = |t: Time| {
+    ///     let (year, month, day) = t.date();
+    ///     format!("{year}-{month:02}-{day:02}")
+    /// };
+    /// let scene = Chart::new()
+    ///     .x(Axis::new().format_time(day))
+    ///     .mark(Line::new([(Time::ymd(2026, 1, 5), 1), (Time::ymd(2026, 2, 2), 2)]))
+    ///     .scene();
+    /// assert_eq!(scene.points[0].x_text, "2026-01-05");
+    /// ```
+    pub fn format_time(mut self, format: impl Fn(Time) -> String + Send + Sync + 'static) -> Self {
+        self.time = Some(Format(Arc::new(format)));
+        self
+    }
+
+    /// Equal distances for equal ratios, for values that span magnitudes.
+    /// Values at or below zero are left out and counted in
+    /// [`Scene::skipped`](crate::Scene::skipped). Only for numbers: times and
+    /// categories ignore it.
+    pub fn log(mut self) -> Self {
+        self.log = true;
+        self
+    }
+
+    /// Runs the axis the other way: on y, larger values go down. Use it where
+    /// lower is better, such as a pace.
+    pub fn reverse(mut self) -> Self {
+        self.reverse = true;
+        self
+    }
+
+    /// Fixes one end of the axis or both, instead of fitting them to the
+    /// data. What lies outside is cut off at the edge.
+    ///
+    /// ```
+    /// use tickline::{Axis, Time};
+    ///
+    /// let from_zero = Axis::new().domain(0..);
+    /// let share = Axis::new().percent().domain(0..=1);
+    /// let january = Axis::new().domain(Time::ymd(2026, 1, 1)..Time::ymd(2026, 2, 1));
+    /// ```
+    ///
+    /// Give times to a time axis and numbers to a number axis; other ends are
+    /// ignored, as are ends at or below zero on a log axis. Both ends are part
+    /// of the axis, with `..` as with `..=`.
+    pub fn domain<T: Into<Value> + Clone>(mut self, ends: impl RangeBounds<T>) -> Self {
+        let ends = [ends.start_bound(), ends.end_bound()].map(|end| match end {
+            Bound::Included(v) | Bound::Excluded(v) => v.clone().into(),
+            Bound::Unbounded => Value::Missing,
+        });
+        self.dated = ends.iter().any(|v| matches!(v, Value::Time(_)));
+        self.domain = match ends.map(|v| number(&v)) {
+            [Some(a), Some(b)] if a > b => [Some(b), Some(a)],
+            ends => ends,
         };
-        let [r0, r1] = if scale.reverse {
-            [range[1], range[0]]
-        } else {
-            range
-        };
-        let log = scale.is_log();
-        let t = |v: f64| if log { v.log10() } else { v };
-        Self {
-            kind: scale.kind.clone(),
-            t0: t(domain[0]),
-            t1: t(domain[1]),
-            r0,
-            r1,
-            ticks,
-            format: scale.format.clone(),
-            hours,
+        self
+    }
+
+    /// Fixes the categories and their order, instead of taking them from the
+    /// data as it comes. One with no data keeps its empty slot. A number in
+    /// the data then means a place in this list, from 0.
+    ///
+    /// ```
+    /// use tickline::{Axis, Bar, Chart};
+    ///
+    /// let days = Axis::new().categories(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]);
+    /// let chart = Chart::new().x(days).mark(Bar::new([("Fri", 3), ("Mon", 5)]));
+    /// # assert_eq!(chart.scene().points[0].x_text, "Mon");
+    /// ```
+    pub fn categories<I>(mut self, categories: I) -> Self
+    where
+        I: IntoIterator,
+        I::Item: Into<String>,
+    {
+        self.categories = categories.into_iter().map(Into::into).collect();
+        self
+    }
+
+    /// The width kept for the y axis's labels, in pixels, unless they need
+    /// more. Give charts that sit one above another the same width, and their
+    /// plots line up. Most already do: a chart always keeps enough for a label
+    /// like "16,000" or "100 kg".
+    pub fn width(mut self, pixels: u32) -> Self {
+        self.width = pixels;
+        self
+    }
+
+    /// A number as words.
+    pub(crate) fn write(&self, v: f64, detail: Detail) -> String {
+        match &self.number {
+            Some(format) => format.call(clean(v)),
+            None => self.style.value(v, detail),
         }
-    }
-
-    /// The pixel position of a value.
-    pub(crate) fn pos(&self, v: f64) -> f64 {
-        let t = if self.kind == Kind::Log { v.log10() } else { v };
-        // Halved, so the widest finite domains cannot overflow.
-        let span = self.t1 * 0.5 - self.t0 * 0.5;
-        let f = if span == 0.0 {
-            0.5
-        } else {
-            (t * 0.5 - self.t0 * 0.5) / span
-        };
-        self.r0 + f * (self.r1 - self.r0)
-    }
-
-    /// A value as words: for point labels, the table and the summary.
-    pub(crate) fn text(&self, v: f64) -> String {
-        if let Some(format) = &self.format {
-            return format.call(v);
-        }
-        match &self.kind {
-            Kind::Time if self.hours => {
-                let t = Time::from_f64(v);
-                let (h, m) = t.clock();
-                format!("{} {h:02}:{m:02}", t.day_label())
-            }
-            Kind::Time => Time::from_f64(v).day_label(),
-            Kind::Band(labels) => band_index(v, labels.len())
-                .and_then(|i| labels.get(i))
-                .filter(|l| !l.is_empty())
-                .map_or_else(|| number(v), Clone::clone),
-            Kind::Linear | Kind::Log => number(v),
-        }
-    }
-
-    /// The width of one band in pixels, on a band scale.
-    #[allow(clippy::cast_precision_loss)]
-    pub(crate) fn band(&self) -> Option<f64> {
-        match &self.kind {
-            Kind::Band(labels) => Some((self.r1 - self.r0).abs() / labels.len().max(1) as f64),
-            _ => None,
-        }
-    }
-
-    pub(crate) fn is_log(&self) -> bool {
-        self.kind == Kind::Log
-    }
-
-    /// The pixel span of the axis, low end first.
-    pub(crate) fn span(&self) -> [f64; 2] {
-        [self.r0.min(self.r1), self.r0.max(self.r1)]
     }
 }
 
-/// The domain and tick values of a continuous scale.
-fn continuous(
-    kind: &Kind,
-    fixed: Option<[f64; 2]>,
-    extent: Option<[f64; 2]>,
-    count: usize,
-) -> ([f64; 2], Vec<f64>, Unit) {
-    #[allow(clippy::cast_precision_loss)]
-    let fallback = match kind {
-        Kind::Log => [1.0, 10.0],
-        Kind::Time => [0.0, DAY as f64],
-        _ => [0.0, 1.0],
-    };
-    let fixed = fixed.filter(|d| *kind != Kind::Log || d[0] > 0.0);
-    let Some(extent) = extent else {
-        return (fixed.unwrap_or(fallback), Vec::new(), Unit::Day);
-    };
-    let [lo, hi] = fixed.unwrap_or(extent);
-    if hi - lo <= lo.abs().max(hi.abs()) * 1e-9 {
-        // One value, or all values equal: pad around it, with one tick at it.
-        return (pad(kind, lo), vec![lo], Unit::Day);
-    }
-    match kind {
-        Kind::Log => ([lo, hi], ticks::log(lo, hi, count), Unit::Day),
-        Kind::Time => {
-            let (values, unit) = ticks::time(lo, hi, count);
-            ([lo, hi], values, unit)
-        }
-        _ => {
-            let values = ticks::nice(lo, hi, count, fixed.is_none());
-            if fixed.is_some() {
-                let slack = (hi - lo) * 1e-9;
-                let inside = values
-                    .into_iter()
-                    .filter(|v| *v >= lo - slack && *v <= hi + slack);
-                ([lo, hi], inside.collect(), Unit::Day)
-            } else {
-                // Widen to the outer ticks, so the axis ends on round numbers.
-                let start = values.first().map_or(lo, |t| t.min(lo));
-                let end = values.last().map_or(hi, |t| t.max(hi));
-                ([start, end], values, Unit::Day)
-            }
-        }
+/// A shared label formatter.
+pub(crate) struct Format<T>(Arc<dyn Fn(T) -> String + Send + Sync>);
+
+impl<T> Format<T> {
+    pub(crate) fn call(&self, v: T) -> String {
+        (self.0)(v)
     }
 }
 
-/// A domain around a single value.
-#[allow(clippy::cast_precision_loss)]
-fn pad(kind: &Kind, v: f64) -> [f64; 2] {
-    match kind {
-        Kind::Log => [v / 2.0, (v * 2.0).min(f64::MAX)],
-        Kind::Time => [v - DAY as f64, v + DAY as f64],
-        _ => {
-            let p = if v == 0.0 { 1.0 } else { v.abs() * 0.1 };
-            [(v - p).max(f64::MIN), (v + p).min(f64::MAX)]
-        }
+impl<T> Clone for Format<T> {
+    fn clone(&self) -> Self {
+        Self(Arc::clone(&self.0))
     }
 }
 
-/// The smallest `k` such that keeping every `k`-th label leaves no two
-/// overlapping, given each label's extent along the axis.
-pub(crate) fn thin(extents: &[[f64; 2]], gap: f64) -> usize {
-    let clear = |a: [f64; 2], b: [f64; 2]| a[1] + gap <= b[0] || b[1] + gap <= a[0];
-    (1..extents.len().max(1))
-        .find(|&k| {
-            extents
-                .iter()
-                .step_by(k)
-                .zip(extents.iter().step_by(k).skip(1))
-                .all(|(a, b)| clear(*a, *b))
-        })
-        .unwrap_or(extents.len().max(1))
+impl<T> fmt::Debug for Format<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("Format(..)")
+    }
 }

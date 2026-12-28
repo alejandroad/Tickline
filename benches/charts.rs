@@ -4,7 +4,7 @@
 //! cargo bench
 //! ```
 //!
-//! The target for 0.1: a 100,000-point line drawn to SVG in under 10 ms.
+//! The target: a 100,000-point line drawn to SVG in under 10 ms.
 
 #![allow(
     missing_docs,

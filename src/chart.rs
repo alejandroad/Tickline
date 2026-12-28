@@ -2,27 +2,26 @@
 
 use crate::mark::{Geom, Mark};
 use crate::text::{Approx, TextMetrics};
-use crate::{IntoPoint, Line, Scale, Scene, calendar, plot};
+use crate::{Axis, IntoPoint, Line, Scene, Theme, Value, calendar, plot};
 
-/// A chart: marks that share an x and a y scale, at a size.
+/// A chart: marks that share an x and a y axis, at a size.
 ///
 /// Build one by value, top to bottom, then ask for its [`scene`](Chart::scene)
 /// or [`to_svg`](Chart::to_svg). Everything has a default that looks right:
-/// 640 × 320 pixels, nice ticks, a zero baseline only under bars, and a time
-/// axis when x holds [`Time`](crate::Time)s.
+/// 640 × 320 pixels, axes that fit the data, a palette, and a legend when
+/// there are several series to tell apart.
 ///
 /// ```
-/// use tickline::{Bar, Chart, Scale, Time};
+/// use tickline::{Axis, Bar, Chart, Time};
 ///
 /// let weekly = [
-///     (Time::ymd(2026, 1, 5), 12_400.0),
-///     (Time::ymd(2026, 1, 12), 13_150.0),
-///     (Time::ymd(2026, 1, 19), 9_800.0),
+///     (Time::ymd(2026, 1, 5), 12_400),
+///     (Time::ymd(2026, 1, 12), 13_150),
+///     (Time::ymd(2026, 1, 19), 9_800),
 /// ];
 /// let svg = Chart::new()
-///     .size(480, 200)
 ///     .title("Weekly volume")
-///     .y(Scale::linear().label("Volume (kg)"))
+///     .y(Axis::new().label("Volume").unit("kg"))
 ///     .mark(Bar::new(weekly))
 ///     .to_svg();
 /// assert!(svg.contains("<title>Weekly volume</title>"));
@@ -33,14 +32,19 @@ use crate::{IntoPoint, Line, Scale, Scene, calendar, plot};
 /// "No data".
 #[derive(Clone, Debug)]
 #[must_use = "a chart does nothing until you call .scene() or .to_svg()"]
+#[allow(clippy::struct_excessive_bools)]
 pub struct Chart {
     pub(crate) width: u32,
     pub(crate) height: u32,
     pub(crate) title: String,
-    pub(crate) x: Option<Scale>,
-    pub(crate) y: Option<Scale>,
+    pub(crate) alt: String,
+    pub(crate) x: Axis,
+    pub(crate) y: Axis,
     pub(crate) axes: bool,
+    pub(crate) legend: bool,
+    pub(crate) stacked: bool,
     pub(crate) calendar: bool,
+    pub(crate) theme: Theme,
     pub(crate) marks: Vec<Mark>,
 }
 
@@ -50,10 +54,14 @@ impl Default for Chart {
             width: 640,
             height: 320,
             title: String::new(),
-            x: None,
-            y: None,
+            alt: String::new(),
+            x: Axis::new(),
+            y: Axis::new(),
             axes: true,
+            legend: true,
+            stacked: false,
             calendar: false,
+            theme: Theme::light(),
             marks: Vec::new(),
         }
     }
@@ -65,23 +73,25 @@ impl Chart {
         Self::default()
     }
 
-    /// A sparkline: a small step line, 120 × 32 pixels, with no axes.
+    /// A sparkline: a small line, 120 × 32 pixels, with no axes, from plain
+    /// values in order.
     ///
     /// ```
     /// use tickline::Chart;
     ///
-    /// let svg = Chart::sparkline([100.0, 102.5, 102.5, 107.5].into_iter().enumerate()).to_svg();
+    /// let svg = Chart::sparkline([100.0, 102.5, 102.5, 107.5]).to_svg();
     /// # assert!(svg.contains("tl-line"));
     /// ```
-    pub fn sparkline<I>(data: I) -> Self
+    pub fn sparkline<I>(values: I) -> Self
     where
         I: IntoIterator,
-        I::Item: IntoPoint,
+        I::Item: Into<Value>,
     {
+        let points = values.into_iter().map(Into::into).enumerate();
         Self::new()
             .size(120, 32)
             .axes(false)
-            .mark(Line::new(data).step())
+            .mark(Line::new(points).area().end())
     }
 
     /// A calendar: one cell per day, in columns of Monday weeks, shaded by
@@ -89,18 +99,21 @@ impl Chart {
     ///
     /// The calendar runs from the first day to the last day of its data,
     /// including any [`Dot`](crate::Dot) marks you add, which mark their days
-    /// with a symbol. Other marks are left out. The y scale's
-    /// [`label`](Scale::label) and [`format`](Scale::format) describe the
-    /// values. Cells carry a class from `tl-level-0` (nothing) to
-    /// `tl-level-4` (the busiest days).
+    /// with a symbol. It draws no other marks: their points count in
+    /// [`Scene::skipped`]. The y axis's label, unit and format describe the
+    /// values. Days more than about five years (1,830 days) before the last are
+    /// left out.
+    ///
+    /// The cells are square, so a long calendar needs less height than a short
+    /// one. The scene is only as high as they need, up to the chart's height.
     ///
     /// ```
-    /// use tickline::{Chart, Dot, Scale, Symbol, Time};
+    /// use tickline::{Axis, Chart, Dot, Symbol, Time};
     ///
     /// let sets = [(Time::ymd(2026, 1, 5), 18), (Time::ymd(2026, 1, 7), 22)];
     /// let runs = [(Time::ymd(2026, 1, 6), 5.2)];
     /// let scene = Chart::calendar(sets)
-    ///     .y(Scale::linear().label("Sets"))
+    ///     .y(Axis::new().label("Sets"))
     ///     .mark(Dot::new(runs).symbol(Symbol::Triangle).name("Run"))
     ///     .scene();
     ///
@@ -115,7 +128,7 @@ impl Chart {
         I::Item: IntoPoint,
     {
         Self {
-            height: 110,
+            height: 168,
             calendar: true,
             ..Self::default()
         }
@@ -129,27 +142,57 @@ impl Chart {
         self
     }
 
-    /// The chart's title, for screen readers and the SVG `<title>`.
+    /// The chart's title. It is drawn at the top, and names the chart for
+    /// screen readers.
     pub fn title(mut self, title: impl Into<String>) -> Self {
         self.title = title.into();
         self
     }
 
-    /// The x scale.
-    pub fn x(mut self, scale: Scale) -> Self {
-        self.x = Some(scale);
+    /// Names the chart for screen readers, in place of the title, and draws
+    /// nothing. For a chart whose title is a heading on the page around it.
+    pub fn alt(mut self, alt: impl Into<String>) -> Self {
+        self.alt = alt.into();
         self
     }
 
-    /// The y scale.
-    pub fn y(mut self, scale: Scale) -> Self {
-        self.y = Some(scale);
+    /// The x axis.
+    pub fn x(mut self, axis: Axis) -> Self {
+        self.x = axis;
         self
     }
 
-    /// Whether to draw axes, tick labels and grid lines. On unless you say.
+    /// The y axis.
+    pub fn y(mut self, axis: Axis) -> Self {
+        self.y = axis;
+        self
+    }
+
+    /// Whether to draw the axes: the grid, the labels, and the names of axes
+    /// and rules. On unless you say. The title and the legend stay.
     pub fn axes(mut self, axes: bool) -> Self {
         self.axes = axes;
+        self
+    }
+
+    /// Whether to draw a legend when several series have names. On unless you
+    /// say.
+    pub fn legend(mut self, legend: bool) -> Self {
+        self.legend = legend;
+        self
+    }
+
+    /// Stacks the bars of several series, so each slot shows its total.
+    /// Values below zero stack downwards. Only bars stack for now; a later
+    /// version may stack lines with an [`area`](Line::area) too.
+    pub fn stacked(mut self) -> Self {
+        self.stacked = true;
+        self
+    }
+
+    /// The colours to draw in. [`Theme::light`] unless you say.
+    pub fn theme(mut self, theme: Theme) -> Self {
+        self.theme = theme;
         self
     }
 
@@ -176,19 +219,24 @@ impl Chart {
         }
     }
 
-    /// Lays the chart out and writes it as an SVG document. Needs the `svg`
-    /// feature, which is on by default.
-    #[cfg(feature = "svg")]
+    /// Lays the chart out and writes it as an SVG document.
     #[must_use]
     pub fn to_svg(&self) -> String {
         self.scene().to_svg()
     }
 
-    /// Lays the chart out and writes it as JSON. Needs the `json` feature,
-    /// which is on by default.
-    #[cfg(feature = "json")]
+    /// Lays the chart out and writes it as JSON.
     #[must_use]
     pub fn to_json(&self) -> String {
         self.scene().to_json()
+    }
+
+    /// What names the chart: its alternative, or else its title.
+    pub(crate) fn heading(&self) -> String {
+        if self.alt.is_empty() {
+            self.title.clone()
+        } else {
+            self.alt.clone()
+        }
     }
 }

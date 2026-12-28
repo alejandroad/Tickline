@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tl" width="320" height="180" viewBox="0 0 320 180" role="img" direction="ltr" font-family="system-ui, sans-serif" font-size="12" font-variant="tabular-nums" stroke-linecap="round" stroke-linejoin="round">
+<title>Nothing yet</title>
+<desc>No data.</desc>
+<text class="tl-title" x="0" y="15" font-size="15" font-weight="600" color="#1a162e" fill="currentColor">Nothing yet</text>
+<polyline class="tl-axis" points="40,156.5 318,156.5" color="#626079" fill="none" stroke="currentColor" opacity="0.45"/>
+<text class="tl-empty" x="179" y="100.2" text-anchor="middle" color="#626079" fill="currentColor">No data</text>
+</svg>

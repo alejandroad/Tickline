@@ -1,4 +1,4 @@
-//! Draws one chart of every mark and scale Tickline has, in the order the
+//! Draws one chart of every mark and axis Tickline has, in the order the
 //! README lists them, as SVG and JSON files with an `index.html` that shows
 //! them all.
 //!
@@ -8,7 +8,7 @@
 
 use std::{env, fmt::Write as _, fs, io, path::PathBuf};
 
-use tickline::{Bar, Chart, Dot, Line, Rule, Scale, Symbol, Time};
+use tickline::{Axis, Bar, Chart, Dot, Line, Rule, Symbol, Time};
 
 fn main() -> io::Result<()> {
     let dir = PathBuf::from(
@@ -26,11 +26,11 @@ fn main() -> io::Result<()> {
         ("5-rules", "Rule::x and Rule::y", rules()),
         ("6-sparkline", "Chart::sparkline", sparkline()),
         ("7-calendar", "Chart::calendar", calendar()),
-        // Scales
-        ("8-linear", "Scale::linear", linear()),
-        ("9-log", "Scale::log", log()),
-        ("10-time", "Scale::time", time()),
-        ("11-band", "Scale::band", band()),
+        // Axes
+        ("8-linear", "numbers", linear()),
+        ("9-log", "Axis::log", log()),
+        ("10-time", "times", time()),
+        ("11-band", "names", band()),
         ("12-empty", "No data", Chart::new().title("Nothing yet")),
     ];
     let mut index = String::from(
@@ -68,7 +68,7 @@ fn weights() -> Vec<(Time, f64)> {
 fn line() -> Chart {
     Chart::new()
         .title("Body weight")
-        .y(Scale::linear().label("Weight (kg)"))
+        .y(Axis::new().label("Weight (kg)"))
         .mark(Line::new(weights()).name("Weight"))
 }
 
@@ -83,7 +83,7 @@ fn step_line() -> Chart {
     ];
     Chart::new()
         .title("Training max")
-        .y(Scale::linear().label("Load (kg)"))
+        .y(Axis::new().label("Load (kg)"))
         .mark(Line::new(max).step().name("Training max"))
 }
 
@@ -98,10 +98,10 @@ fn dots() -> Chart {
     ];
     let mut chart = Chart::new()
         .title("Every symbol")
-        .x(Scale::band([
+        .x(Axis::new().categories([
             "Circle", "Square", "Diamond", "Triangle", "Hexagon", "Shield",
         ]))
-        .y(Scale::linear().domain(0, 4));
+        .y(Axis::new().domain(0..=4));
     for (i, symbol) in (0u32..).zip(symbols) {
         chart = chart.mark(
             Dot::new([(i, 1.0), (i, 2.0), (i, 3.0)])
@@ -116,21 +116,21 @@ fn bars() -> Chart {
     let weeks = (0..10).map(|w| (Time::ymd(2026, 1, 5 + w * 7), 3 + (w * 5) % 4));
     Chart::new()
         .title("Sessions per week")
-        .y(Scale::linear().label("Sessions"))
+        .y(Axis::new().label("Sessions"))
         .mark(Bar::new(weeks).name("Sessions"))
 }
 
 fn rules() -> Chart {
     Chart::new()
         .title("Weight against goal")
-        .y(Scale::linear().label("Weight (kg)"))
+        .y(Axis::new().label("Weight (kg)"))
         .mark(Line::new(weights()).name("Weight"))
         .mark(Rule::y(79).name("Goal"))
         .mark(Rule::x(Time::ymd(2026, 2, 16)).name("Diet starts"))
 }
 
 fn sparkline() -> Chart {
-    Chart::sparkline(weights().into_iter().map(|(_, kg)| kg).enumerate())
+    Chart::sparkline(weights().into_iter().map(|(_, kg)| kg))
 }
 
 fn calendar() -> Chart {
@@ -140,7 +140,7 @@ fn calendar() -> Chart {
     let runs = (0..17).map(|w| (Time::ymd(2026, 1, 4 + w * 7), 5.0));
     Chart::calendar(sets)
         .title("Training, Jan to Apr 2026")
-        .y(Scale::linear().label("Sets"))
+        .y(Axis::new().label("Sets"))
         .mark(Dot::new(runs).symbol(Symbol::Triangle).name("Run"))
 }
 
@@ -155,12 +155,9 @@ fn linear() -> Chart {
     ];
     Chart::new()
         .title("Best load by reps")
-        .x(Scale::linear().label("Reps"))
-        .y(Scale::linear()
-            .label("Load (kg)")
-            .format(|kg| format!("{kg} kg")))
-        .mark(Line::new(best))
-        .mark(Dot::new(best))
+        .x(Axis::new().label("Reps"))
+        .y(Axis::new().label("Load").unit("kg"))
+        .mark(Line::new(best).dots())
 }
 
 fn log() -> Chart {
@@ -175,10 +172,10 @@ fn log() -> Chart {
     ];
     Chart::new()
         .title("Best pace by distance")
-        .x(Scale::log().label("Distance (m)"))
-        .y(Scale::linear().label("Pace (s/km)").reverse())
-        .mark(Line::new(best))
-        .mark(Dot::new(best).symbol(Symbol::Diamond))
+        .x(Axis::new().label("Distance (m)").log())
+        .y(Axis::new().label("Pace per km").duration().reverse())
+        .mark(Line::new(best).name("Best"))
+        .mark(Dot::new(best).symbol(Symbol::Diamond).name("Best"))
 }
 
 fn time() -> Chart {
@@ -186,15 +183,19 @@ fn time() -> Chart {
     let months = (0u32..24).map(|m| (Time::ymd(2025, 1 + m, 1), 60.0 + f64::from(m) * 1.5));
     Chart::new()
         .title("Bench press, monthly best")
-        .x(Scale::time().label("Month"))
-        .y(Scale::linear().label("Load (kg)"))
+        .x(Axis::new().label("Month"))
+        .y(Axis::new().label("Load (kg)"))
         .mark(Line::new(months).name("Bench"))
 }
 
 fn band() -> Chart {
     Chart::new()
         .title("Best lifts")
-        .x(Scale::band(["Squat", "Bench", "Deadlift", "Press"]))
-        .y(Scale::linear().label("Load (kg)"))
-        .mark(Bar::new([(0, 140.0), (1, 95.0), (2, 180.0), (3, 62.5)]))
+        .y(Axis::new().label("Load (kg)"))
+        .mark(Bar::new([
+            ("Squat", 140.0),
+            ("Bench", 95.0),
+            ("Deadlift", 180.0),
+            ("Press", 62.5),
+        ]))
 }

@@ -1,21 +1,4 @@
-//! The words: series names and the summary.
-
-use crate::mark::Mark;
-
-/// Each mark's series name. Unnamed series are numbered when there are
-/// several, and left blank when there is one.
-pub(crate) fn names(marks: &[Mark]) -> Vec<String> {
-    let several = marks.iter().filter(|m| m.is_data()).count() > 1;
-    marks
-        .iter()
-        .enumerate()
-        .map(|(i, m)| match &m.name {
-            Some(name) => name.clone(),
-            None if several && m.is_data() => format!("Series {}", i + 1),
-            None => String::new(),
-        })
-        .collect()
-}
+//! The words of the summary.
 
 /// What the summary says about one series.
 pub(crate) struct Facts<'a> {
@@ -60,7 +43,7 @@ pub(crate) fn left_out(bad: usize, nonpositive: usize) -> Vec<String> {
     if nonpositive > 0 {
         let verb = if nonpositive == 1 { "was" } else { "were" };
         out.push(format!(
-            "{} at or below zero {verb} left out of the log scale.",
+            "{} at or below zero {verb} left out of the log axis.",
             count(nonpositive, "point")
         ));
     }

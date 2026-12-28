@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tl" width="320" height="180" viewBox="0 0 320 180" role="img" direction="ltr" font-family="system-ui, sans-serif" font-size="12" font-variant="tabular-nums" stroke-linecap="round" stroke-linejoin="round">
+<title>Legs: 8 bars from 5 Jan 2026 to 23 Feb 2026; lowest 12, highest 16. Back: 8 bars from 5 Jan 2026 to 23 Feb 2026; lowest 8, highest 12. Arms: 8 bars from 5 Jan 2026 to 23 Feb 2026; lowest 3, highest 7.</title>
+<rect class="tl-swatch tl-series-0" x="1" y="2.68" width="10" height="10" rx="3" color="#8a00fc" fill="currentColor"/>
+<text class="tl-legend" x="18" y="12" color="#626079" fill="currentColor">Legs</text>
+<rect class="tl-swatch tl-series-1" x="62.92" y="2.68" width="10" height="10" rx="3" color="#d91d83" fill="currentColor"/>
+<text class="tl-legend" x="79.92" y="12" color="#626079" fill="currentColor">Back</text>
+<rect class="tl-swatch tl-series-2" x="124.84" y="2.68" width="10" height="10" rx="3" color="#009bc6" fill="currentColor"/>
+<text class="tl-legend" x="141.84" y="12" color="#626079" fill="currentColor">Arms</text>
+<polyline class="tl-grid" points="40,94.5 318,94.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-grid" points="40,32.5 318,32.5" color="#1a162e1a" fill="none" stroke="currentColor"/>
+<polyline class="tl-axis" points="40,156.5 318,156.5" color="#626079" fill="none" stroke="currentColor" opacity="0.45"/>
+<text class="tl-tick" x="30" y="160.2" text-anchor="end" color="#626079" fill="currentColor">0</text>
+<text class="tl-tick" x="30" y="98.2" text-anchor="end" color="#626079" fill="currentColor">20</text>
+<text class="tl-tick" x="30" y="36.2" text-anchor="end" color="#626079" fill="currentColor">40</text>
+<text class="tl-tick" x="57.37" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">5 Jan</text>
+<text class="tl-tick" x="126.88" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">19 Jan</text>
+<text class="tl-tick" x="196.38" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">2 Feb</text>
+<text class="tl-tick" x="265.88" y="173.6" text-anchor="middle" color="#626079" fill="currentColor">16 Feb</text>
+<rect class="tl-bar tl-series-0" x="45.56" y="118.8" width="23.63" height="37.2" color="#8a00fc" fill="currentColor"/>
+<rect class="tl-bar tl-series-0" x="80.31" y="115.7" width="23.63" height="40.3" color="#8a00fc" fill="currentColor"/>
+<rect class="tl-bar tl-series-0" x="115.06" y="106.4" width="23.63" height="49.6" color="#8a00fc" fill="currentColor"/>
+<rect class="tl-bar tl-series-0" x="149.81" y="112.6" width="23.63" height="43.4" color="#8a00fc" fill="currentColor"/>
+<rect class="tl-bar tl-series-0" x="184.56" y="112.6" width="23.63" height="43.4" color="#8a00fc" fill="currentColor"/>
+<rect class="tl-bar tl-series-0" x="219.31" y="106.4" width="23.63" height="49.6" color="#8a00fc" fill="currentColor"/>
+<rect class="tl-bar tl-series-0" x="254.06" y="115.7" width="23.63" height="40.3" color="#8a00fc" fill="currentColor"/>
+<rect class="tl-bar tl-series-0" x="288.81" y="118.8" width="23.63" height="37.2" color="#8a00fc" fill="currentColor"/>
+<rect class="tl-bar tl-series-1" x="45.56" y="94" width="23.63" height="22.8" color="#d91d83" fill="currentColor"/>
+<rect class="tl-bar tl-series-1" x="80.31" y="87.8" width="23.63" height="25.9" color="#d91d83" fill="currentColor"/>
+<rect class="tl-bar tl-series-1" x="115.06" y="69.2" width="23.63" height="35.2" color="#d91d83" fill="currentColor"/>
+<rect class="tl-bar tl-series-1" x="149.81" y="81.6" width="23.63" height="29" color="#d91d83" fill="currentColor"/>
+<rect class="tl-bar tl-series-1" x="184.56" y="81.6" width="23.63" height="29" color="#d91d83" fill="currentColor"/>
+<rect class="tl-bar tl-series-1" x="219.31" y="69.2" width="23.63" height="35.2" color="#d91d83" fill="currentColor"/>
+<rect class="tl-bar tl-series-1" x="254.06" y="87.8" width="23.63" height="25.9" color="#d91d83" fill="currentColor"/>
+<rect class="tl-bar tl-series-1" x="288.81" y="94" width="23.63" height="22.8" color="#d91d83" fill="currentColor"/>
+<path class="tl-bar tl-series-2" d="M52.65 84.7h9.45a7.09 7.09 0 0 1 7.09 7.09v0.21h-23.63v-0.21a7.09 7.09 0 0 1 7.09 -7.09z" color="#009bc6" fill="currentColor"/>
+<path class="tl-bar tl-series-2" d="M87.4 75.4h9.45a7.09 7.09 0 0 1 7.09 7.09v3.31h-23.63v-3.31a7.09 7.09 0 0 1 7.09 -7.09z" color="#009bc6" fill="currentColor"/>
+<path class="tl-bar tl-series-2" d="M122.15 47.5h9.45a7.09 7.09 0 0 1 7.09 7.09v12.61h-23.63v-12.61a7.09 7.09 0 0 1 7.09 -7.09z" color="#009bc6" fill="currentColor"/>
+<path class="tl-bar tl-series-2" d="M156.9 66.1h9.45a7.09 7.09 0 0 1 7.09 7.09v6.41h-23.63v-6.41a7.09 7.09 0 0 1 7.09 -7.09z" color="#009bc6" fill="currentColor"/>
+<path class="tl-bar tl-series-2" d="M191.65 66.1h9.45a7.09 7.09 0 0 1 7.09 7.09v6.41h-23.63v-6.41a7.09 7.09 0 0 1 7.09 -7.09z" color="#009bc6" fill="currentColor"/>
+<path class="tl-bar tl-series-2" d="M226.4 47.5h9.45a7.09 7.09 0 0 1 7.09 7.09v12.61h-23.63v-12.61a7.09 7.09 0 0 1 7.09 -7.09z" color="#009bc6" fill="currentColor"/>
+<path class="tl-bar tl-series-2" d="M261.15 75.4h9.45a7.09 7.09 0 0 1 7.09 7.09v3.31h-23.63v-3.31a7.09 7.09 0 0 1 7.09 -7.09z" color="#009bc6" fill="currentColor"/>
+<path class="tl-bar tl-series-2" d="M295.9 84.7h9.45a7.09 7.09 0 0 1 7.09 7.09v0.21h-23.63v-0.21a7.09 7.09 0 0 1 7.09 -7.09z" color="#009bc6" fill="currentColor"/>
+</svg>
