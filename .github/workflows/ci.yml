@@ -39,15 +39,15 @@ jobs:
       - name: rustfmt
         run: cargo fmt --check
       - name: clippy
-        run: cargo clippy --all-targets --all-features --locked -- -D warnings
-      - name: clippy without the svg feature
-        run: cargo clippy --lib --no-default-features --locked -- -D warnings
+        run: cargo clippy --all-targets --locked -- -D warnings
       - name: test
-        run: cargo test --all-features --locked
-      - name: test without the svg feature
-        run: cargo test --lib --no-default-features --locked
+        run: cargo test --locked
+      - name: build for WebAssembly
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --lib --target wasm32-unknown-unknown --locked
       - name: docs
-        run: cargo doc --no-deps --all-features --locked
+        run: cargo doc --no-deps --locked
         env:
           RUSTDOCFLAGS: -D warnings
       - name: package
@@ -64,10 +64,10 @@ jobs:
       - name: Install the minimum supported toolchain
         run: rustup toolchain install 1.85.0 --profile minimal
       - name: test
-        run: cargo +1.85.0 test --all-features --locked
+        run: cargo +1.85.0 test --locked
 
-  # Fails a change that breaks the public API without the version bump that
-  # SemVer asks for (before 1.0, a new minor version). It compares with the
+  # Fails a change that breaks the public API unless Cargo.toml has a new major
+  # version, since a major version may break anything. It compares with the
   # latest release on crates.io, so it waits until there is one.
   semver:
     name: SemVer
@@ -145,6 +145,13 @@ jobs:
           node-version: 26
           cache: npm
           cache-dependency-path: dom/package-lock.json
+      - name: Install pinned toolchain
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # The tests draw every chart in the gallery, and fail here without it.
+      - name: Draw the gallery
+        working-directory: .
+        run: cargo run --example gallery --locked
       - run: npm ci
       - name: Type-check
         run: npm run check

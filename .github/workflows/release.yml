@@ -1,4 +1,4 @@
-# Publishes a release when a version tag such as `v0.1.0` is pushed: the
+# Publishes a release when a version tag such as `v1.0.0` is pushed: the
 # `tickline` crate to crates.io, `@tickline/dom` to npm, and a GitHub release
 # with the changelog's notes and the `@tickline/dom` package file. Both
 # registries use trusted publishing, so no token is stored here. RELEASING.md
@@ -31,7 +31,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Check the tag against main, the manifests and the changelog
+      - name: Check the tag against main, the manifests, the changelog and the READMEs
         env:
           TAG: ${{ github.ref_name }}
         run: |
@@ -46,6 +46,10 @@ jobs:
             { echo "::error::dom/package.json says $npm, the tag says $version"; exit 1; }
           grep -qF "## [$version]" CHANGELOG.md ||
             { echo "::error::CHANGELOG.md has no [$version] section"; exit 1; }
+          old=$(grep -noE 'Tickline/(releases/download/)?v[0-9]+\.[0-9]+\.[0-9]+' README.md dom/README.md |
+            grep -vF "/$TAG" || true)
+          [ -z "$old" ] ||
+            { echo "$old"; echo "::error::A README links to another version"; exit 1; }
 
   crate:
     name: Publish to crates.io
