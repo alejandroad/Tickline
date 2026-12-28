@@ -35,6 +35,10 @@ json = []
 name = "gallery"
 required-features = ["svg", "json"]
 
+[[example]]
+name = "all_types"
+required-features = ["svg", "json"]
+
 [[bench]]
 name = "charts"
 harness = false
