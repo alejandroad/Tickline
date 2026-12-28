@@ -2,13 +2,16 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- As strict as GymOs: no inline styles or scripts. -->
+<!-- Strict on purpose: no inline styles or scripts. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
 <title>@tickline/dom</title>
 <link rel="stylesheet" href="../tickline.css">
 <link rel="stylesheet" href="demo.css">
 <script type="module" src="demo.js"></script>
 <body>
-<h1>@tickline/dom</h1>
-<p>The gallery's charts. Tab to a chart, then use the arrow keys, Home, End, Enter, or the pointer.</p>
+<header>
+  <h1>@tickline/dom</h1>
+  <p>The gallery's charts. Point at one, or tab to it and use the arrow keys, Home, End, Enter and Esc.</p>
+  <button type="button" class="tl-toggle" id="theme">Switch theme</button>
+</header>
 <main></main>

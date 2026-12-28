@@ -1,13 +1,25 @@
-/* Colours come from the page's CSS, by class. */
-body { font-family: system-ui, sans-serif; margin: 2rem; color: #1d1d1f; background: #fff; }
-.tl-series-0 { color: #0a6cff; }
-.tl-series-1 { color: #d9480f; }
-.medal-gold { color: #b8860b; }
-.tl-table { border-collapse: collapse; margin-block: 0.5rem; }
-.tl-table th, .tl-table td { border-bottom: 1px solid #ddd; padding: 0.2rem 0.6rem; text-align: left; }
-@media (prefers-color-scheme: dark) {
-  body { color: #f5f5f7; background: #1d1d1f; }
-  .tl-series-0 { color: #4c9dff; }
+/* The page's own look, from the same variables as the charts. */
+body {
+  margin: 0;
+  padding: 2rem;
+  background: var(--tl-surface);
+  color: var(--tl-ink);
+  font-family: system-ui, sans-serif;
 }
-/* After the series colours, which calendar days also carry. */
-.tl-cell { color: #1f9d55; }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 43rem), 1fr));
+  gap: 1.5rem;
+}
+
+section {
+  overflow-x: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--tl-grid);
+  border-radius: 1rem;
+}
+
+section p {
+  margin: 0;
+}

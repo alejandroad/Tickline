@@ -1,7 +1,7 @@
 {
   "name": "@tickline/dom",
   "version": "0.1.0",
-  "description": "Draws a Tickline chart in the browser, with a crosshair, keyboard focus and a table view. No dependencies.",
+  "description": "Draws a Tickline chart in the browser, with a hover card, keyboard focus and a table view. No dependencies.",
   "keywords": [
     "chart",
     "svg",
@@ -35,7 +35,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && tsc --removeComments --declaration false",
     "check": "tsc --noEmit",
     "test": "node --test",
     "size": "node -e \"const n = require('zlib').gzipSync(require('fs').readFileSync('dist/index.js')).length; console.log(n + ' bytes gzipped'); if (n > 8192) process.exit(1)\"",
