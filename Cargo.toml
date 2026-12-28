@@ -1,6 +1,6 @@
 [package]
 name = "tickline"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Clean, accessible charts in light and dark: plain data in, SVG or JSON out, no dependencies."

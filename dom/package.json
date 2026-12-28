@@ -1,6 +1,6 @@
 {
   "name": "@tickline/dom",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Draws a Tickline chart in the browser, with a hover card, keyboard focus and a table view. No dependencies.",
   "keywords": [
     "chart",
